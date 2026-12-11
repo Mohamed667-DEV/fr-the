@@ -7,20 +7,20 @@
         <link rel="icon" href="image/favicon.ico" sizes="any">
         <link rel="icon" href="image/favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
-        <meta name="description" content="SARL FR Thé import export, siège social à Cheraga (Alger) : importation de café vert, de thé, d'épices et de sucre, conditionnement et emballage dans son unité de production de Rouiba.">
+        <meta name="description" content="SARL FR Thé Import-Export est une société algérienne de négoce et d'import-export, implantée à Chéraga, Alger, spécialisée dans le commerce de produits alimentaires et de matières premières.">
         <!-- Polices Google : Space Grotesk pour les titres, Inter pour le texte -->
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="js/theme.js?v=2"></script>
+        <script src="js/theme.js?v=3"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-        <!-- ?v=2 : numéro de version. Changer ce numéro après une mise à jour du CSS
+        <!-- ?v=3 : numéro de version. Changer ce numéro après une mise à jour du CSS
              oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
-        <link rel="stylesheet" href="css/style.css?v=2">
+        <link rel="stylesheet" href="css/style.css?v=3">
         <!-- Petit script pour incliner les cartes vers la souris (defer : lancé après le chargement de la page) -->
-        <script src="js/inclinaison.js?v=2" defer></script>
+        <script src="js/inclinaison.js?v=3" defer></script>
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="js/menu.js?v=2" defer></script>
+        <script src="js/menu.js?v=3" defer></script>
     </head>
     <body>
         <!-- ===== EN-TÊTE (reste collé en haut) ===== -->
@@ -128,19 +128,51 @@
                 </div>
             </div>
 
-            <!-- ===== À PROPOS ===== -->
+            <!-- ===== À PROPOS : présentation officielle de l'entreprise ===== -->
             <section id="apropos" class="section">
                 <p class="etiquette"><span class="point"></span> À propos</p>
+                <!-- Le titre à gauche, le paragraphe d'introduction à droite -->
                 <div class="apropos-grille">
-                    <h2>Une entreprise algérienne, de l'import jusqu'à l'emballage.</h2>
-                    <div>
-                        <p>SARL FR Thé import export est une société dont le siège social est à Cheraga, à Alger. Elle importe du café vert, du thé et d'autres produits alimentaires, qu'elle conditionne et emballe elle-même dans son unité de production de Rouiba.</p>
-                        <ul class="chiffres">
-                            <li><b class="compte" style="--cible: 4"><span class="texte-cache">4</span></b> familles de produits</li>
-                            <li><b class="compte" style="--cible: 3"><span class="texte-cache">3</span></b> étapes : import, conditionnement, emballage</li>
-                        </ul>
-                    </div>
+                    <h2>Une société algérienne de négoce et d'import-export.</h2>
+                    <p class="apropos-intro">SARL FR Thé Import-Export est une société algérienne de négoce et d'import-export, implantée à Chéraga, Alger, spécialisée dans le commerce de produits alimentaires et de matières premières.</p>
                 </div>
+
+                <!-- Les 3 axes stratégiques : une liste numérotée (ol) affichée en cartes -->
+                <p class="axes-titre">Notre activité repose sur plusieurs axes stratégiques :</p>
+                <ol class="axes">
+                    <li class="carte axe">
+                        <div class="axe-haut">
+                            <span class="numero">01</span>
+                            <!-- Icône : un globe, pour l'international -->
+                            <span class="axe-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                        </div>
+                        <h3>Négoce et import-export</h3>
+                        <p>Importation et commercialisation de café vert, de thé et de diverses matières premières alimentaires.</p>
+                    </li>
+                    <li class="carte axe">
+                        <div class="axe-haut">
+                            <span class="numero">02</span>
+                            <!-- Icône : un grain de café -->
+                            <span class="axe-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 5.5c2.5 3 .5 5.5 3.5 6.5s1.5 4 3.5 6.5"/></svg></span>
+                        </div>
+                        <h3>Torréfaction et conditionnement</h3>
+                        <p>Transformation du café vert par torréfaction, puis conditionnement et emballage destinés à la commercialisation.</p>
+                    </li>
+                    <li class="carte axe">
+                        <div class="axe-haut">
+                            <span class="numero">03</span>
+                            <!-- Icône : un épi de blé, pour la boulangerie -->
+                            <span class="axe-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M12 8c-2-1-3-3-3-5 2 1 3 3 3 5zM12 8c2-1 3-3 3-5-2 1-3 3-3 5z"/><path d="M12 13c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 13c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/><path d="M12 18c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 18c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/></svg></span>
+                        </div>
+                        <h3>Levure boulangère</h3>
+                        <p>Approvisionnement du marché algérien en levure destinée aux professionnels de la boulangerie, avec l'ambition de contribuer à couvrir une partie des besoins des boulangeries à travers le territoire national.</p>
+                    </li>
+                </ol>
+
+                <!-- Conclusion mise en valeur : EN ATTENTE de la fin de la dernière phrase.
+                     Quand elle sera connue, remplacer [FIN DE LA PHRASE] et retirer ce commentaire.
+                <p class="apropos-conclusion">Grâce à la diversité de ses activités et à ses relations avec des fournisseurs internationaux, SARL FR Thé Import-Export contribue à l'approvisionnement du marché algérien et au [FIN DE LA PHRASE].</p>
+                -->
             </section>
 
             <!-- ===== NOS ACTIVITÉS ===== -->

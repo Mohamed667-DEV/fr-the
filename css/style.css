@@ -593,53 +593,85 @@ nav a.actif::after {
   margin: 0;
 }
 
-.apropos-grille p {
-  margin: 0 0 32px;
-  font-size: 1.1rem;
+.apropos-grille h2 {
+  margin: 0;
+}
+
+/* Le paragraphe d'introduction, à droite du titre */
+.apropos-intro {
+  margin: 0;
+  font-size: 1.15rem;
   color: var(--texte-doux);
 }
 
-.chiffres {
-  display: flex;
-  gap: 40px;
+/* « Notre activité repose sur plusieurs axes stratégiques : » */
+.axes-titre {
+  margin: 72px 0 24px;
+  font-family: var(--police-titre);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--texte);
+}
+
+/* Les 3 cartes des axes stratégiques (elles reprennent le style .carte) */
+.axes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
   list-style: none;
   padding: 0;
   margin: 0;
-  color: var(--texte-doux);
 }
 
-.chiffres b {
-  display: block;
-  font-family: var(--police-titre);
-  font-size: 3.5rem;
-  line-height: 1;
+/* En haut de la carte : le numéro d'un côté, l'icône de l'autre */
+.axe-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.axe-haut .numero {
+  margin: 0;
+}
+
+.axe-icone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--bordure);
   color: var(--accent);
 }
 
-/* Les chiffres qui comptent depuis 0.
-   @property déclare --nombre comme un nombre entier : le navigateur
-   peut alors l'animer de 0 à la valeur finale (sans @property,
-   il sauterait directement à la fin). */
-@property --nombre {
-  syntax: "<integer>";
-  initial-value: 0;
-  inherits: false;
+.axe-icone svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.compte {
-  --nombre: var(--cible);          /* par défaut : le chiffre final */
-  counter-reset: nombre var(--nombre);
+/* Titres plus petits que ceux des cartes d'activités : ils sont plus longs.
+   « .axes .axe h3 » est plus précis que « .carte h3 » : c'est donc lui qui s'applique */
+.axes .axe h3 {
+  font-size: 1.35rem;
+  line-height: 1.2;
 }
 
-/* Le chiffre affiché à l'écran vient d'un compteur CSS.
-   Le « / "" » le cache aux lecteurs d'écran, qui lisent le vrai chiffre caché dans le HTML */
-.compte::after {
-  content: counter(nombre);        /* pour les navigateurs plus anciens */
-  content: counter(nombre) / "";
-}
-
-@keyframes compte {
-  from { --nombre: 0; }
+/* La conclusion, mise en valeur : plus grande, avec un trait vert au début de la ligne */
+.apropos-conclusion {
+  max-width: 820px;
+  margin: 48px 0 0;
+  padding-inline-start: 24px;
+  border-inline-start: 3px solid var(--accent);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--texte);
 }
 
 /* Les 4 cartes d'activités */
@@ -1266,13 +1298,6 @@ fieldset.champ legend {
     animation-range: entry 0% entry 35%;
   }
 
-  /* Les chiffres comptent de 0 à leur valeur pendant qu'ils entrent à l'écran */
-  .compte {
-    animation: compte linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover 45%;
-  }
-
   /* La liste des étapes n'apparaît pas d'un bloc :
      ce sont les étapes qui apparaissent, l'une après l'autre */
   .section > .etapes {
@@ -1478,6 +1503,11 @@ fieldset.champ legend {
     gap: 32px;
   }
 
+  /* Les cartes des axes, les unes sous les autres */
+  .axes {
+    grid-template-columns: 1fr;
+  }
+
   .activites,
   .contact {
     grid-template-columns: 1fr 1fr;
@@ -1618,9 +1648,12 @@ fieldset.champ legend {
     width: 40px;
   }
 
-  .chiffres {
-    flex-direction: column;
-    gap: 20px;
+  .axes-titre {
+    margin-top: 48px;
+  }
+
+  .apropos-conclusion {
+    font-size: 1.1rem;
   }
 
   .appel {
