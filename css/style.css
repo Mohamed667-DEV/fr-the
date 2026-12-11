@@ -1593,8 +1593,88 @@ fieldset.champ legend {
   }
 }
 
+/* ===== Écran de chargement =====
+   Caché par défaut : il n'apparaît que si js/chargement.js ajoute
+   la classe "chargement" sur <html> (première page de la visite).
+   Sans JavaScript, il reste donc caché et ne bloque jamais la page. */
+.ecran-chargement {
+  display: none;
+}
+
+html.chargement .ecran-chargement {
+  position: fixed;
+  inset: 0;                      /* couvre tout l'écran */
+  z-index: 100;                  /* au-dessus du header et du bouton retour en haut */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: var(--fond);       /* #151a16 en sombre, crème en clair */
+  transition: opacity 0.6s ease;
+}
+
+/* Le logo apparaît en fondu avec un léger zoom */
+.ecran-chargement img {
+  height: 72px;
+  width: auto;
+  animation: logo-apparait 0.9s ease-out both;
+}
+
+@keyframes logo-apparait {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* La fine barre : un rail discret, et dedans une partie verte qui se remplit */
+.chargement-barre {
+  width: 160px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--bordure);
+  overflow: hidden;
+}
+
+.chargement-barre span {
+  display: block;
+  height: 100%;
+  background: var(--vert-clair);
+  transform-origin: left;          /* se remplit depuis la gauche (aussi en arabe) */
+  animation: barre-remplit 2.2s ease-out both;
+}
+
+@keyframes barre-remplit {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Page chargée : la barre finit d'un coup, puis l'écran s'efface en fondu */
+html.charge .chargement-barre span {
+  animation: none;
+}
+
+html.charge .ecran-chargement {
+  opacity: 0;
+  pointer-events: none;            /* les clics passent déjà pendant le fondu */
+}
+
 /* Si la personne a demandé moins d'animations dans son système */
 @media (prefers-reduced-motion: reduce) {
+  /* Sécurité : l'écran de chargement ne s'affiche jamais */
+  html.chargement .ecran-chargement {
+    display: none;
+  }
+
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
