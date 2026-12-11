@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Contact – FR Thé</title>
+        <meta name="description" content="Contactez SARL FR Thé import export : une question, une commande ou un partenariat.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;500;700&display=swap">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <header id="haut" class="entete">
+            <a href="index.html" class="logo">
+                <img src="./image/logo-horizontal.png" alt="FR Thé, import export thé et café vert">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#apropos">À propos</a></li>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="contact.html" class="actif">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="contact.html" class="bouton bouton-contour">Nous contacter <span>↗</span></a>
+        </header>
+
+        <main>
+            <section class="section contact-page">
+                <!-- Colonne de gauche : texte et coordonnées -->
+                <div class="contact-infos">
+                    <p class="etiquette"><span class="point"></span> Contact</p>
+                    <h1>Une question&nbsp;? Écrivez-nous.</h1>
+                    <p class="hero-intro">Une commande, une question sur un produit ou un projet de partenariat&nbsp;: remplissez le formulaire, nous vous répondons par email.</p>
+
+                    <ul class="contact contact-liste">
+                        <li>
+                            <span class="contact-titre">Adresse</span>
+                            Cité Kaouche, lot 17, Cheraga, Alger, Algérie
+                        </li>
+                        <li>
+                            <span class="contact-titre">Téléphone</span>
+                            <a href="tel:028910169">028 91 01 69</a>
+                        </li>
+                        <li>
+                            <span class="contact-titre">Email</span>
+                            <a href="mailto:sarlfrthes@gmail.com">sarlfrthes@gmail.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-titre">Horaires</span>
+                            9h – 17h
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Colonne de droite : le formulaire -->
+                <!-- FormSubmit envoie le contenu du formulaire à l'adresse indiquée dans action -->
+                <form class="formulaire" action="https://formsubmit.co/sarlfrthes@gmail.com" method="POST">
+                    <!-- Réglages de FormSubmit (champs cachés) -->
+                    <input type="hidden" name="_subject" value="Nouveau message depuis le site FR Thé">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="https://mohamed667-dev.github.io/fr-the/merci.html">
+                    <!-- Piège anti-spam : invisible pour les humains, les robots le remplissent -->
+                    <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off">
+
+                    <div class="champ">
+                        <label for="nom">Nom et prénom *</label>
+                        <input type="text" id="nom" name="Nom" autocomplete="name" required>
+                    </div>
+
+                    <div class="champ">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="vous@exemple.com" required>
+                    </div>
+
+                    <div class="champ">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" name="Téléphone" autocomplete="tel">
+                    </div>
+
+                    <div class="champ">
+                        <label for="entreprise">Entreprise</label>
+                        <input type="text" id="entreprise" name="Entreprise" autocomplete="organization">
+                    </div>
+
+                    <div class="champ champ-large">
+                        <label for="sujet">Sujet *</label>
+                        <select id="sujet" name="Sujet" required>
+                            <option value="">Choisissez un sujet</option>
+                            <option>Passer une commande</option>
+                            <option>Question sur un produit</option>
+                            <option>Partenariat</option>
+                            <option>Autre question</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="champ champ-large">
+                        <legend>Produits concernés</legend>
+                        <div class="choix-produits">
+                            <label class="case"><input type="checkbox" name="Produits" value="Thé vert"> Thé vert</label>
+                            <label class="case"><input type="checkbox" name="Produits" value="Café vert"> Café vert</label>
+                            <label class="case"><input type="checkbox" name="Produits" value="Levure"> Levure</label>
+                            <label class="case"><input type="checkbox" name="Produits" value="Épices"> Épices</label>
+                            <label class="case"><input type="checkbox" name="Produits" value="Sucre"> Sucre</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="champ champ-large">
+                        <label for="message">Votre message *</label>
+                        <textarea id="message" name="Message" rows="6" required></textarea>
+                    </div>
+
+                    <label class="case champ-large">
+                        <input type="checkbox" name="Accord" value="Oui" required>
+                        J'accepte que mes informations soient utilisées pour répondre à ma demande. *
+                    </label>
+
+                    <div class="champ-large formulaire-bas">
+                        <p class="mention">* Champs obligatoires</p>
+                        <button type="submit" class="bouton bouton-plein">Envoyer le message <span>↗</span></button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <img src="./image/logo-horizontal.png" alt="FR Thé">
+            <p>&copy; 2026 SARL FR Thé import export. Tous droits réservés.</p>
+        </footer>
+
+        <a href="#haut" class="retour-haut" aria-label="Revenir en haut de la page">↑</a>
+    </body>
+</html>

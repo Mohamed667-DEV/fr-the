@@ -3,12 +3,20 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>SITEWEB.FR.THE</title>
+        <title>FR Thé – Import export de café vert, thé, épices et sucre</title>
+        <meta name="description" content="SARL FR Thé import export, à Cheraga (Alger) : importation, conditionnement et emballage de café vert, de thé, d'épices et de sucre.">
+        <!-- Polices Google : Space Grotesk pour les titres, Inter pour le texte -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header>
-            <img src="./image/logo-horizontal.png" alt="FR Thé, import export thé et café vert"/>
+        <!-- ===== EN-TÊTE (reste collé en haut) ===== -->
+        <header id="haut" class="entete">
+            <a href="index.html" class="logo">
+                <img src="./image/logo-horizontal.png" alt="FR Thé, import export thé et café vert">
+            </a>
             <nav>
                 <ul>
                     <li><a href="index.html">Accueil</a></li>
@@ -17,48 +25,142 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
+            <a href="#contact" class="bouton bouton-contour">Nous contacter <span>↗</span></a>
         </header>
+
         <main>
-            <h1>Importation de café vert, de thé, d'épices et de sucre</h1>
-            <p>SARL FR Thé import export, à Cheraga, Alger.</p>
+            <!-- ===== HERO : la grande bannière d'accueil ===== -->
+            <section class="hero">
+                <p class="mot-fond" aria-hidden="true">FR THÉ</p>
 
-            <section>
-                <h2>À propos</h2>
-                <p>SARL FR Thé import export est une société installée à Cheraga, à Alger. Elle importe du café vert, du thé et d'autres produits alimentaires, qu'elle conditionne et emballe elle-même.</p>
+                <div class="hero-texte">
+                    <p class="etiquette"><span class="point"></span> Import export · Cheraga, Alger</p>
+                    <h1>Café vert, thé, épices &amp; sucre.</h1>
+                    <p class="hero-intro">Nous importons des produits alimentaires, puis nous les conditionnons et les emballons nous-mêmes.</p>
+                    <div class="hero-boutons">
+                        <a href="produits.html" class="bouton bouton-plein">Voir nos produits <span>↗</span></a>
+                        <a href="#activites" class="lien-fleche">Nos activités <span>↓</span></a>
+                    </div>
+                </div>
+
+                <!-- Sélecteur de produit en CSS : 3 boutons radio cachés -->
+                <input type="radio" name="produit" id="choix-1" class="choix" checked>
+                <input type="radio" name="produit" id="choix-2" class="choix">
+                <input type="radio" name="produit" id="choix-3" class="choix">
+
+                <div class="hero-visuel">
+                    <figure class="visuel visuel-1">
+                        <img src="./image/produit-the-vert.png" alt="Sachet de thé vert de Chine Timimoune Rahma">
+                    </figure>
+                    <figure class="visuel visuel-2">
+                        <img src="./image/produit-cafe-vert.png" alt="Sac de café vert de la marque Vélo">
+                    </figure>
+                    <figure class="visuel visuel-3">
+                        <img src="./image/produit-levure.png" alt="Paquet de levure instantanée Fabao">
+                    </figure>
+                </div>
+
+                <!-- Les onglets : chaque label coche un bouton radio -->
+                <div class="onglets">
+                    <label for="choix-1"><span>01</span> Thé vert</label>
+                    <label for="choix-2"><span>02</span> Café vert</label>
+                    <label for="choix-3"><span>03</span> Levure</label>
+                </div>
             </section>
 
-            <section>
-                <h2>Nos activités</h2>
-                <h3>Café</h3>
-                <p>Importation de tous types de cafés.</p>
-                <h3>Thé</h3>
-                <p>Importation de tous types de thés.</p>
-                <h3>Épices</h3>
-                <p>Importation d'épices.</p>
-                <h3>Sucre</h3>
-                <p>Importation de tous types de sucres.</p>
+            <!-- ===== BANDEAU QUI DÉFILE ===== -->
+            <div class="bandeau" aria-hidden="true">
+                <div class="bandeau-piste">
+                    <span>Café vert</span><span>✦</span><span>Thé</span><span>✦</span><span>Épices</span><span>✦</span><span>Sucre</span><span>✦</span>
+                    <span>Café vert</span><span>✦</span><span>Thé</span><span>✦</span><span>Épices</span><span>✦</span><span>Sucre</span><span>✦</span>
+                </div>
+            </div>
+
+            <!-- ===== À PROPOS ===== -->
+            <section id="apropos" class="section">
+                <p class="etiquette"><span class="point"></span> À propos</p>
+                <div class="apropos-grille">
+                    <h2>Une entreprise algérienne, de l'import jusqu'à l'emballage.</h2>
+                    <div>
+                        <p>SARL FR Thé import export est une société installée à Cheraga, à Alger. Elle importe du café vert, du thé et d'autres produits alimentaires, qu'elle conditionne et emballe elle-même.</p>
+                        <ul class="chiffres">
+                            <li><b>4</b> familles de produits</li>
+                            <li><b>3</b> étapes : import, conditionnement, emballage</li>
+                        </ul>
+                    </div>
+                </div>
             </section>
 
-            <section>
-                <h2>Contact</h2>
-                <ul>
+            <!-- ===== NOS ACTIVITÉS ===== -->
+            <section id="activites" class="section">
+                <p class="etiquette"><span class="point"></span> Nos activités</p>
+                <h2>Ce que nous importons</h2>
+                <div class="activites">
+                    <article class="carte">
+                        <span class="numero">01</span>
+                        <h3>Café</h3>
+                        <p>Importation de tous types de cafés.</p>
+                    </article>
+                    <article class="carte">
+                        <span class="numero">02</span>
+                        <h3>Thé</h3>
+                        <p>Importation de tous types de thés.</p>
+                    </article>
+                    <article class="carte">
+                        <span class="numero">03</span>
+                        <h3>Épices</h3>
+                        <p>Importation d'épices.</p>
+                    </article>
+                    <article class="carte">
+                        <span class="numero">04</span>
+                        <h3>Sucre</h3>
+                        <p>Importation de tous types de sucres.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===== APPEL VERS LA PAGE PRODUITS ===== -->
+            <section class="section">
+                <div class="appel">
+                    <div>
+                        <p class="etiquette"><span class="point"></span> Nos produits</p>
+                        <h2>Thé vert, café vert, levure.</h2>
+                    </div>
+                    <a href="produits.html" class="bouton bouton-plein">Découvrir les produits <span>↗</span></a>
+                </div>
+            </section>
+
+            <!-- ===== CONTACT ===== -->
+            <section id="contact" class="section">
+                <p class="etiquette"><span class="point"></span> Contact</p>
+                <h2>Parlons de votre commande</h2>
+                <ul class="contact">
                     <li>
-                        <b>Adresse:</b>  Cité Kaouche, lot 17, Cheraga, Alger, Algérie
+                        <span class="contact-titre">Adresse</span>
+                        Cité Kaouche, lot 17, Cheraga, Alger, Algérie
                     </li>
                     <li>
-                        <b>Téléphone:</b>  028910169
+                        <span class="contact-titre">Téléphone</span>
+                        <a href="tel:028910169">028 91 01 69</a>
                     </li>
                     <li>
-                        <b>Email:</b>  sarlfrthes@gmail.com
+                        <span class="contact-titre">Email</span>
+                        <a href="mailto:sarlfrthes@gmail.com">sarlfrthes@gmail.com</a>
                     </li>
                     <li>
-                        <b>Horaires:</b> 9h – 17h
+                        <span class="contact-titre">Horaires</span>
+                        9h – 17h
                     </li>
                 </ul>
             </section>
         </main>
+
         <footer>
+            <img src="./image/logo-horizontal.png" alt="FR Thé">
             <p>&copy; 2026 SARL FR Thé import export. Tous droits réservés.</p>
         </footer>
+
+        <!-- Bouton retour en haut -->
+        <a href="#haut" class="retour-haut" aria-label="Revenir en haut de la page">↑</a>
     </body>
 </html>

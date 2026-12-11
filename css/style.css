@@ -1,102 +1,868 @@
+/* =====================================================
+   FR Thé — feuille de style
+   Les 3 couleurs du logo, rangées dans des variables
+   ===================================================== */
+:root {
+  --noir: #151a16;        /* couleur 1 du logo : fonds */
+  --vert: #4a6350;        /* couleur 2 du logo : boutons, détails */
+  --vert-clair: #8fae7c;  /* couleur 3 du logo : accents, survol */
+
+  /* Nuances des mêmes couleurs, pour les surfaces et le texte */
+  --noir-carte: #1c231e;
+  --bordure: #2c3630;
+  --texte: #e9eee6;
+  --texte-doux: #a7b4a3;
+
+  --rayon: 20px;
+  --largeur: 1200px;
+}
+
+/* ===== Règles générales ===== */
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: #151a16;
+  background: var(--noir);
+  color: var(--texte);
+  font-family: 'Inter', Arial, sans-serif;
   line-height: 1.6;
 }
 
-header {
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 40px;
+}
+
+/* Petite étiquette verte au-dessus des titres : "• À PROPOS" */
+.etiquette {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--vert-clair);
+}
+
+.point {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vert-clair);
+}
+
+/* ===== Boutons ===== */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.bouton-plein {
+  background: var(--vert-clair);
+  color: var(--noir);
+}
+
+.bouton-plein:hover {
+  background: var(--texte);
+  transform: translateY(-3px);
+}
+
+.bouton-contour {
+  border: 1px solid var(--bordure);
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+.bouton-contour:hover {
+  border-color: var(--vert-clair);
+  color: var(--vert-clair);
+}
+
+.lien-fleche {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+
+.lien-fleche:hover {
+  color: var(--vert-clair);
+}
+
+/* ===== En-tête collé en haut ===== */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #151a16;
-  padding: 10px 24px;
+  gap: 24px;
+  padding: 14px 40px;
+  background: rgba(21, 26, 22, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bordure);
 }
 
-header img {
-  height: 50px;
+.logo img {
+  height: 44px;
 }
 
 nav ul {
   display: flex;
-  gap: 24px;
+  gap: 32px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 nav a {
-  color: white;
   text-decoration: none;
-  font-weight: bold;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+  transition: color 0.3s;
 }
 
-nav a:hover {
-  color: #8fae7c;
+nav a:hover,
+nav a.actif {
+  color: var(--vert-clair);
 }
 
-main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 24px 40px;
-}
-
-h1 {
-  color: #4a6350;
-  font-size: 2.4rem;
-}
-
-h2 {
-  color: #4a6350;
-}
-
-section {
-  padding: 30px 0;
-  border-top: 1px solid #cccccc;
-}
-
-section ul {
-  list-style: none;
-  padding: 0;
-}
-
-.produits {
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100vh - 73px);
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 40px 140px;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  background: radial-gradient(ellipse closest-side at 75% 45%, rgba(74, 99, 80, 0.35), transparent);
+}
+
+/* Le grand mot en fond, très discret (comme "FORM" sur l'inspiration) */
+.mot-fond {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 22vw;
+  white-space: nowrap;
+  color: var(--noir-carte);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.hero-intro {
+  max-width: 460px;
+  font-size: 1.1rem;
+  color: var(--texte-doux);
+  margin: 0 0 36px;
+}
+
+.hero-boutons {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+/* ===== Sélecteur de produit (comme "Explore the object") ===== */
+
+/* Les boutons radio sont cachés : on clique sur les labels */
+.choix {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Les 3 produits sont empilés au même endroit de la grille */
+.hero-visuel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+/* Le halo vert derrière le produit */
+.hero-visuel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--vert) 0%, transparent 65%);
+  opacity: 0.7;
+}
+
+.visuel {
+  grid-area: 1 / 1;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px) scale(0.92);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.visuel img {
+  height: 480px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  /* drop-shadow suit la forme du paquet détouré (box-shadow ferait un rectangle) */
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+  animation: flotte 6s ease-in-out infinite;
+}
+
+/* Le produit choisi apparaît */
+#choix-1:checked ~ .hero-visuel .visuel-1,
+#choix-2:checked ~ .hero-visuel .visuel-2,
+#choix-3:checked ~ .hero-visuel .visuel-3 {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* La barre numérotée en bas du hero */
+.onglets {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
-.produits article {
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 16px;
-  text-align: center;
+.onglets label {
+  padding-top: 14px;
+  border-top: 2px solid var(--bordure);
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
 }
 
-.produits img {
-  width: 100%;
-  height: 250px;
-  object-fit: contain;
+.onglets label span {
+  margin-right: 8px;
+  color: var(--vert);
 }
 
+.onglets label:hover {
+  color: var(--texte);
+}
+
+/* L'onglet du produit choisi est surligné */
+#choix-1:checked ~ .onglets label[for="choix-1"],
+#choix-2:checked ~ .onglets label[for="choix-2"],
+#choix-3:checked ~ .onglets label[for="choix-3"] {
+  color: var(--texte);
+  border-top-color: var(--vert-clair);
+}
+
+/* Contour visible quand on navigue au clavier (touche Tab) */
+#choix-1:focus-visible ~ .onglets label[for="choix-1"],
+#choix-2:focus-visible ~ .onglets label[for="choix-2"],
+#choix-3:focus-visible ~ .onglets label[for="choix-3"] {
+  outline: 2px solid var(--vert-clair);
+  outline-offset: 6px;
+}
+
+/* ===== Bandeau qui défile ===== */
+.bandeau {
+  overflow: hidden;
+  background: var(--vert);
+  padding: 18px 0;
+}
+
+.bandeau-piste {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  animation: defile 20s linear infinite;
+}
+
+.bandeau span {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--noir);
+}
+
+/* ===== Sections ===== */
+.section {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 110px 40px 0;
+}
+
+.apropos-grille {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+}
+
+.apropos-grille h2 {
+  margin: 0;
+}
+
+.apropos-grille p {
+  margin: 0 0 32px;
+  font-size: 1.1rem;
+  color: var(--texte-doux);
+}
+
+.chiffres {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.chiffres b {
+  display: block;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--vert-clair);
+}
+
+/* Les 4 cartes d'activités */
+.activites {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.carte {
+  background: var(--noir-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 32px 28px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.carte:hover {
+  transform: translateY(-6px);
+  border-color: var(--vert-clair);
+}
+
+.numero {
+  display: block;
+  margin-bottom: 48px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vert-clair);
+}
+
+.carte h3 {
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.carte p {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+/* Bloc "appel" : texte à gauche, bouton à droite */
+.appel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 56px;
+  border-radius: var(--rayon);
+  background: linear-gradient(135deg, var(--vert) 0%, var(--noir-carte) 100%);
+}
+
+.appel h2 {
+  margin: 0;
+}
+
+.appel .etiquette {
+  color: var(--texte);
+}
+
+.appel .point {
+  background: var(--texte);
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact li {
+  border-top: 2px solid var(--vert);
+  padding-top: 18px;
+  color: var(--texte);
+}
+
+.contact-titre {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--vert-clair);
+}
+
+.contact a {
+  text-decoration: none;
+}
+
+.contact a:hover {
+  color: var(--vert-clair);
+}
+
+/* ===== Page produits : vitrine (inspirée de Morpho) ===== */
+
+/* Le défilement "s'aimante" sur chaque produit */
+html:has(.page-vitrine) {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 73px;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100vh - 73px);
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 440px) 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 80px 110px 120px;
+  border-bottom: 1px solid var(--bordure);
+  /* lumière verte derrière le produit */
+  background: radial-gradient(ellipse closest-side at 50% 50%, rgba(74, 99, 80, 0.45), transparent);
+}
+
+/* Compteur vertical à gauche : 01 / 03 */
+.compteur {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+}
+
+.compteur-num {
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.compteur-ligne {
+  width: 1px;
+  height: 120px;
+  background: linear-gradient(var(--vert-clair), var(--bordure));
+}
+
+.compteur-nom {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+/* Le grand titre à gauche, fin et élégant */
+.scene-texte h1,
+.scene-texte h2 {
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  margin: 0 0 28px;
+}
+
+.scene-description {
+  max-width: 340px;
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 1.05rem;
+}
+
+/* Le paquet au centre, en légère 3D */
+.scene-produit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.paquet {
+  position: relative;
+  animation: flotte 6s ease-in-out infinite;
+}
+
+.paquet img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 64vh;
+  /* l'ombre suit la forme du paquet détouré */
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+  transform: rotate(-3deg);
+  transition: transform 0.6s;
+}
+
+/* Au survol, le paquet se redresse et grossit un peu */
+.paquet:hover img {
+  transform: rotate(0deg) scale(1.05);
+}
+
+/* L'ombre ovale sous le paquet */
+.ombre {
+  width: 70%;
+  height: 26px;
+  margin-top: 36px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+  animation: ombre 6s ease-in-out infinite;
+}
+
+/* La phrase en italique à droite */
+.scene-droite {
+  align-self: end;
+  text-align: right;
+  padding-bottom: 40px;
+}
+
+.slogan {
+  margin: 0 0 18px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 1.05;
+  color: var(--texte);
+}
+
+.scene-marque {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--vert-clair);
+}
+
+/* La ligne du bas : "Produit suivant" et "01 —— Le thé" */
+.scene-bas {
+  position: absolute;
+  left: 120px;
+  right: 110px;
+  bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.scene-repere {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.scene-repere span {
+  width: 110px;
+  height: 1px;
+  background: var(--bordure);
+}
+
+@keyframes ombre {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.85); opacity: 0.7; }
+}
+
+/* ===== Pied de page ===== */
 footer {
-  background: #151a16;
-  color: #8fae7c;
-  text-align: center;
-  padding: 20px;
+  margin-top: 110px;
+  padding: 40px;
+  border-top: 1px solid var(--bordure);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
 }
 
+footer img {
+  height: 36px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ===== Bouton retour en haut ===== */
+.retour-haut {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 20;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: var(--vert);
+  color: var(--texte);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.retour-haut:hover {
+  background: var(--vert-clair);
+  color: var(--noir);
+}
+
+/* ===== Animations ===== */
+@keyframes flotte {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes defile {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes apparait {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-texte,
+.scene-texte {
+  animation: apparait 0.8s ease-out both;
+}
+
+/* Les sections apparaissent quand on fait défiler (navigateurs récents) */
+@supports (animation-timeline: view()) {
+  .section > * {
+    animation: apparait linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Si la personne a demandé moins d'animations dans son système */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===== Tablette ===== */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+    padding-bottom: 160px;
+  }
+
+  .visuel img {
+    height: 380px;
+  }
+
+  .apropos-grille {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .activites,
+  .contact {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scene {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 60px 40px 110px 100px;
+    text-align: left;
+  }
+
+  .scene-produit {
+    order: -1;
+  }
+
+  .scene-droite {
+    text-align: left;
+    padding-bottom: 0;
+  }
+
+  .paquet img {
+    max-height: 45vh;
+  }
+
+
+  .scene-bas {
+    left: 100px;
+    right: 90px;
+  }
+
+  .entete .bouton-contour {
+    display: none;
+  }
+}
+
+/* ===== Téléphone ===== */
 @media (max-width: 700px) {
-  .produits {
+  .entete {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 20px;
+  }
+
+  nav ul {
+    gap: 18px;
+  }
+
+  .hero,
+  .section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 40px;
+  }
+
+  .visuel img {
+    height: 300px;
+  }
+
+  .numero {
+    margin-bottom: 20px;
+  }
+
+  .onglets {
+    left: 20px;
+    right: 20px;
+    gap: 12px;
+  }
+
+  .onglets label {
+    font-size: 0.8rem;
+  }
+
+  .section {
+    padding-top: 80px;
+  }
+
+  .activites,
+  .contact {
     grid-template-columns: 1fr;
   }
 
-  header {
+  .scene {
+    min-height: auto;
+    padding: 40px 20px 100px;
+  }
+
+  .compteur {
+    display: none;
+  }
+
+  .scene-bas {
+    left: 20px;
+    right: 84px;
+  }
+
+  .scene-repere span {
+    width: 40px;
+  }
+
+  .chiffres {
     flex-direction: column;
-    gap: 10px;
+    gap: 20px;
+  }
+
+  .appel {
+    padding: 32px;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
   }
 }

@@ -3,38 +3,146 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>site.FR.THE</title>
+        <title>Nos produits – FR Thé</title>
+        <meta name="description" content="Les produits de SARL FR Thé : thé vert de Chine Timimoune Rahma, café vert Vélo, levure instantanée Fabao.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;500;700&family=Instrument+Serif:ital@1&display=swap">
         <link rel="stylesheet" href="css/style.css">
     </head>
-    <body>
-        <header>
-            <img src="./image/logo-horizontal.png" alt="FR Thé, import export thé et café vert"/>
+    <body class="page-vitrine">
+        <header id="haut" class="entete">
+            <a href="index.html" class="logo">
+                <img src="./image/logo-horizontal.png" alt="FR Thé, import export thé et café vert">
+            </a>
             <nav>
                 <ul>
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="index.html#apropos">À propos</a></li>
-                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="produits.html" class="actif">Produits</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                 </ul>
             </nav>
+            <a href="index.html#contact" class="bouton bouton-contour">Nous contacter <span>↗</span></a>
         </header>
-        <main>
-            <h1>Nos produits</h1>
 
-            <div class="produits">
-                <article>
-                    <h2>Thé vert</h2>
-                    <img src="./image/produit-the-vert.jpg" alt="Sachet de thé vert de Chine Timimoune Rahma"/>
-                </article>
-                <article>
-                    <h2>Café vert</h2>
-                    <img src="./image/produit-cafe-vert.jpg" alt="Sac de café vert de la marque Vélo"/>
-                </article>
-                <article>
-                    <h2>Levure</h2>
-                    <img src="./image/produit-levure.jpg" alt="Paquet de levure instantanée Fabao"/>
-                </article>
-            </div>
+        <main>
+            <!-- ===== PRODUIT 01 : THÉ VERT ===== -->
+            <section id="the-vert" class="scene">
+                <!-- Compteur vertical à gauche -->
+                <div class="compteur" aria-hidden="true">
+                    <span class="compteur-num">01</span>
+                    <span class="compteur-total">/ 03</span>
+                    <span class="compteur-ligne"></span>
+                    <span class="compteur-nom">Thé vert</span>
+                </div>
+
+                <div class="scene-texte">
+                    <p class="etiquette"><span class="point"></span> Thé vert de Chine</p>
+                    <h1>Thé<br>vert.</h1>
+                    <p class="scene-description">Thé vert de Chine de la marque Timimoune Rahma, importé par SARL FR Thé.</p>
+                </div>
+
+                <div class="scene-produit">
+                    <div class="paquet">
+                        <img src="./image/produit-the-vert.png" alt="Sachet de thé vert de Chine Timimoune Rahma">
+                    </div>
+                    <div class="ombre"></div>
+                </div>
+
+                <div class="scene-droite">
+                    <p class="slogan">De la Chine à votre tasse.</p>
+                    <p class="scene-marque">Timimoune Rahma<br>Import FR Thé</p>
+                </div>
+
+                <div class="scene-bas">
+                    <a href="#cafe-vert" class="lien-fleche"><span>↓</span> Produit suivant</a>
+                    <p class="scene-repere">01 <span></span> Le thé</p>
+                </div>
+            </section>
+
+            <!-- ===== PRODUIT 02 : CAFÉ VERT ===== -->
+            <section id="cafe-vert" class="scene">
+                <div class="compteur" aria-hidden="true">
+                    <span class="compteur-num">02</span>
+                    <span class="compteur-total">/ 03</span>
+                    <span class="compteur-ligne"></span>
+                    <span class="compteur-nom">Café vert</span>
+                </div>
+
+                <div class="scene-texte">
+                    <p class="etiquette"><span class="point"></span> Café vert en sac</p>
+                    <h2>Café<br>vert.</h2>
+                    <p class="scene-description">Café vert de la marque Vélo, conditionné et emballé par SARL FR Thé à Cheraga.</p>
+                </div>
+
+                <div class="scene-produit">
+                    <div class="paquet">
+                        <img src="./image/produit-cafe-vert.png" alt="Sac de café vert de la marque Vélo">
+                    </div>
+                    <div class="ombre"></div>
+                </div>
+
+                <div class="scene-droite">
+                    <p class="slogan">Le grain, avant la torréfaction.</p>
+                    <p class="scene-marque">Vélo<br>Sac de 20 kg</p>
+                </div>
+
+                <div class="scene-bas">
+                    <a href="#levure" class="lien-fleche"><span>↓</span> Produit suivant</a>
+                    <p class="scene-repere">02 <span></span> Le café</p>
+                </div>
+            </section>
+
+            <!-- ===== PRODUIT 03 : LEVURE ===== -->
+            <section id="levure" class="scene">
+                <div class="compteur" aria-hidden="true">
+                    <span class="compteur-num">03</span>
+                    <span class="compteur-total">/ 03</span>
+                    <span class="compteur-ligne"></span>
+                    <span class="compteur-nom">Levure</span>
+                </div>
+
+                <div class="scene-texte">
+                    <p class="etiquette"><span class="point"></span> Levure instantanée</p>
+                    <h2>Levure.</h2>
+                    <p class="scene-description">Levure instantanée de la marque Fabao, en paquet de 500 g.</p>
+                </div>
+
+                <div class="scene-produit">
+                    <div class="paquet">
+                        <img src="./image/produit-levure.png" alt="Paquet de levure instantanée Fabao">
+                    </div>
+                    <div class="ombre"></div>
+                </div>
+
+                <div class="scene-droite">
+                    <p class="slogan">Pour une pâte qui lève.</p>
+                    <p class="scene-marque">Fabao<br>Paquet de 500 g</p>
+                </div>
+
+                <div class="scene-bas">
+                    <a href="#contact-produits" class="lien-fleche"><span>↓</span> Commander</a>
+                    <p class="scene-repere">03 <span></span> La levure</p>
+                </div>
+            </section>
+
+            <section id="contact-produits" class="section">
+                <div class="appel">
+                    <div>
+                        <p class="etiquette"><span class="point"></span> Une question ?</p>
+                        <h2>Contactez-nous pour vos commandes.</h2>
+                    </div>
+                    <a href="index.html#contact" class="bouton bouton-plein">Nous contacter <span>↗</span></a>
+                </div>
+            </section>
         </main>
+
+        <footer>
+            <img src="./image/logo-horizontal.png" alt="FR Thé">
+            <p>&copy; 2026 SARL FR Thé import export. Tous droits réservés.</p>
+        </footer>
+
+        <a href="#haut" class="retour-haut" aria-label="Revenir en haut de la page">↑</a>
     </body>
 </html>
