@@ -9,15 +9,15 @@
         <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
         <meta name="description" content="Contactez SARL FR Thé import export : une question, une commande ou un partenariat.">
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="js/theme.js?v=3"></script>
+        <script src="js/theme.js?v=7"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;500;700&display=swap">
-        <!-- ?v=3 : numéro de version. Changer ce numéro après une mise à jour du CSS
+        <!-- ?v=7 : numéro de version. Changer ce numéro après une mise à jour du CSS
              oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
-        <link rel="stylesheet" href="css/style.css?v=3">
+        <link rel="stylesheet" href="css/style.css?v=7">
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="js/menu.js?v=3" defer></script>
+        <script src="js/menu.js?v=7" defer></script>
     </head>
     <body>
         <header id="haut" class="entete">
@@ -163,6 +163,47 @@
                         <button type="submit" class="bouton bouton-plein">Envoyer le message <span>↗</span></button>
                     </div>
                 </form>
+            </section>
+
+            <!-- ===== Nous trouver : infos à gauche, carte Google Maps à droite ===== -->
+            <section class="section">
+                <div class="trouver">
+                    <div class="trouver-infos">
+                        <!-- Petit badge rond avec une icône de repère -->
+                        <span class="trouver-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+                        <p class="etiquette"><span class="point"></span> Nous trouver</p>
+                        <h2>Notre bureau à Chéraga</h2>
+
+                        <!-- dl : liste de « titre → valeur » (adresse, horaires) -->
+                        <dl class="trouver-details">
+                            <div>
+                                <dt class="contact-titre">Siège social</dt>
+                                <dd>Cité Kaouche, lot 17, Cheraga, Alger, Algérie</dd>
+                            </div>
+                            <div>
+                                <dt class="contact-titre">Horaires</dt>
+                                <dd>9h – 17h</dd>
+                            </div>
+                        </dl>
+
+                        <!-- target="_blank" : nouvel onglet ; rel="noopener" : ce nouvel onglet
+                             ne peut pas agir sur notre page (sécurité) -->
+                        <div class="trouver-boutons">
+                            <a class="bouton bouton-plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger" target="_blank" rel="noopener">Itinéraire <span>↗</span><span class="texte-cache"> (s'ouvre dans un nouvel onglet)</span></a>
+                            <a class="bouton bouton-contour" href="https://www.google.com/maps/search/?api=1&amp;query=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger" target="_blank" rel="noopener">Ouvrir dans Google Maps<span class="texte-cache"> (s'ouvre dans un nouvel onglet)</span></a>
+                        </div>
+                    </div>
+
+                    <!-- La carte (sur téléphone, elle passe au-dessus des infos).
+                         Dans les adresses, les espaces deviennent « + » et les accents sont codés (é = %C3%A9).
+                         loading="lazy" : la carte ne se charge que quand on arrive près d'elle. -->
+                    <div class="trouver-carte">
+                        <iframe src="https://www.google.com/maps?q=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger&amp;output=embed"
+                                loading="lazy"
+                                title="Plan d'accès au siège de SARL FR Thé à Chéraga"
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
             </section>
         </main>
 

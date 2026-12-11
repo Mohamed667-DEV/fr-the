@@ -848,6 +848,182 @@ nav a.actif::after {
   color: var(--texte-doux);
 }
 
+/* ===== Nos origines : la carte ===== */
+
+/* Texte d'un côté, carte de l'autre */
+.origines {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.origines-texte h2 {
+  margin-bottom: 20px;
+}
+
+.origines-phrase {
+  margin: 0 0 32px;
+  font-size: 1.1rem;
+  color: var(--texte-doux);
+}
+
+/* Les cartes d'info des pays d'origine */
+.origines-liste {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.origine-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+/* La pastille verte, comme le point du pays sur la carte */
+.origine-pastille {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--halo-fort);
+}
+
+.origine-info strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 1.15rem;
+  color: var(--titre);
+}
+
+.origine-produit {
+  color: var(--texte-doux);
+}
+
+/* Le cadre de la carte. position: relative sert de repère aux noms posés par-dessus */
+.carte-monde {
+  position: relative;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.carte-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Les terres : remplies par le motif de points */
+.carte-terre {
+  fill: url(#points-terre);
+}
+
+.carte-point-terre {
+  fill: var(--texte-doux);
+  opacity: 0.35;
+}
+
+/* Les mers fermées : de la couleur du cadre, elles cachent les points en dessous */
+.carte-eau {
+  fill: var(--surface);
+}
+
+/* Le trajet en pointillés : le décalage des tirets crée le mouvement */
+.trajet {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  animation: trajet-defile 1s linear infinite;
+}
+
+/* Décaler les tirets de -10 (= 2 + 8, un motif complet) les fait avancer
+   dans le sens du tracé : de la Chine vers Alger */
+@keyframes trajet-defile {
+  to { stroke-dashoffset: -10; }
+}
+
+.trajet-point {
+  fill: var(--titre);
+}
+
+/* Le point du pays */
+.point-pays {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* Le cercle qui pulse autour du point du pays : il grandit et s'efface */
+.point-pulsation {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.5;
+  transform-box: fill-box;     /* le centre de l'agrandissement = le centre du cercle */
+  transform-origin: center;
+  animation: pulsation 2s ease-out infinite;
+}
+
+@keyframes pulsation {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(3.5); opacity: 0; }
+}
+
+/* Alger, le siège : un point plus gros avec un halo */
+.point-alger {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+
+.point-alger-halo {
+  fill: var(--halo-fort);
+}
+
+/* Les noms posés par-dessus la carte. left et top (dans le HTML) placent le point
+   d'ancrage sur le lieu ; translate décale le texte juste au-dessus du point.
+   On garde left (et non inset-inline-start) : une carte ne s'inverse pas en arabe. */
+.carte-nom {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, calc(-100% - 14px));
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.carte-nom strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  color: var(--titre);
+}
+
+.carte-nom span {
+  font-size: 0.75rem;
+  color: var(--texte-doux);
+}
+
+/* Alger est près du bord et le trajet arrive par le haut :
+   son nom se place SOUS le point et part vers la droite */
+.carte-nom-alger {
+  transform: translate(-14px, 18px);
+  text-align: left;
+}
+
 /* ===== Page produits : vitrine (inspirée de Morpho) ===== */
 
 /* Le défilement "s'aimante" sur chaque produit */
@@ -1197,6 +1373,100 @@ fieldset.champ legend {
   clip-path: inset(50%);
 }
 
+/* ===== Page contact : bloc « Nous trouver » (infos + carte Google Maps) ===== */
+
+/* La carte arrondie, comme les autres cartes du site : 40 % infos / 60 % carte */
+.trouver {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 40px;
+  align-items: center;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+/* Le badge rond avec l'icône de repère */
+.trouver-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--halo-fort);
+  color: var(--accent);
+}
+
+.trouver-badge svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Titre plus petit que les grands titres de section : il est dans une carte */
+.trouver h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: 24px;
+}
+
+.trouver-details {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 28px;
+}
+
+.trouver-details dd {
+  margin: 0;
+  color: var(--texte);
+}
+
+.trouver-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* La carte Google Maps : coins arrondis, sans bordure */
+.trouver-carte {
+  height: 320px;
+  overflow: hidden;      /* coupe les coins de l'iframe */
+  border-radius: 14px;
+}
+
+.trouver-carte iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Mode clair : à peine désaturée */
+  filter: grayscale(0.2);
+  transition: filter 0.4s;
+}
+
+/* Mode sombre (tout sauf le mode clair) : on inverse les couleurs de la carte
+   (le blanc devient sombre), puis hue-rotate(180deg) remet les couleurs dans
+   leur teinte d'origine (l'eau reste bleutée, la végétation verte) */
+:root:not([data-theme="clair"]) .trouver-carte iframe {
+  filter: invert(90%) hue-rotate(180deg) saturate(0.6) brightness(0.95);
+}
+
+/* Au survol, le filtre s'adoucit progressivement (grâce à la transition) :
+   les couleurs reviennent un peu, la carte s'éclaircit légèrement */
+:root:not([data-theme="clair"]) .trouver-carte:hover iframe {
+  filter: invert(90%) hue-rotate(180deg) saturate(0.9) brightness(1.05);
+}
+
+[data-theme="clair"] .trouver-carte:hover iframe {
+  filter: grayscale(0);
+}
+
 /* ===== Page merci (après l'envoi du formulaire) ===== */
 .merci {
   min-height: calc(100vh - var(--hauteur-entete) - 90px);
@@ -1332,6 +1602,12 @@ fieldset.champ legend {
   html {
     scroll-behavior: auto;
   }
+  /* Le point qui avance sur la carte utilise animateMotion (SVG) :
+     la règle « animation: none » ne l'arrête pas, on le cache donc */
+  .trajet-point {
+    display: none;
+  }
+
   /* Les cartes restent à plat */
   .carte,
   .carte:hover {
@@ -1508,6 +1784,16 @@ fieldset.champ legend {
     grid-template-columns: 1fr;
   }
 
+  /* Nos origines : une colonne, la carte en premier (au-dessus du texte) */
+  .origines {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .carte-monde {
+    order: -1;
+  }
+
   .activites,
   .contact {
     grid-template-columns: 1fr 1fr;
@@ -1543,6 +1829,21 @@ fieldset.champ legend {
 
   .contact-page {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Sous 768 px : bloc « Nous trouver » sur une colonne ===== */
+@media (max-width: 767px) {
+  .trouver {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 20px;
+  }
+
+  /* La carte passe au-dessus des infos */
+  .trouver-carte {
+    order: -1;
+    height: 240px;
   }
 }
 
@@ -1595,6 +1896,8 @@ fieldset.champ legend {
     grid-template-columns: 1fr;
     padding: 24px;
   }
+
+
 
   /* Les étapes passent les unes sous les autres :
      icône à gauche, texte à droite, et la ligne devient verticale */
@@ -1654,6 +1957,19 @@ fieldset.champ legend {
 
   .apropos-conclusion {
     font-size: 1.1rem;
+  }
+
+  /* La carte est petite : cadre plus fin et noms plus petits */
+  .carte-monde {
+    padding: 8px;
+  }
+
+  .carte-nom strong {
+    font-size: 0.8rem;
+  }
+
+  .carte-nom span {
+    font-size: 0.75rem;
   }
 
   .appel {

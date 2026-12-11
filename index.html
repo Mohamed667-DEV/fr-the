@@ -10,17 +10,17 @@
         <meta name="description" content="SARL FR Thé Import-Export est une société algérienne de négoce et d'import-export, implantée à Chéraga, Alger, spécialisée dans le commerce de produits alimentaires et de matières premières.">
         <!-- Polices Google : Space Grotesk pour les titres, Inter pour le texte -->
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="js/theme.js?v=3"></script>
+        <script src="js/theme.js?v=7"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-        <!-- ?v=3 : numéro de version. Changer ce numéro après une mise à jour du CSS
+        <!-- ?v=7 : numéro de version. Changer ce numéro après une mise à jour du CSS
              oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
-        <link rel="stylesheet" href="css/style.css?v=3">
+        <link rel="stylesheet" href="css/style.css?v=7">
         <!-- Petit script pour incliner les cartes vers la souris (defer : lancé après le chargement de la page) -->
-        <script src="js/inclinaison.js?v=3" defer></script>
+        <script src="js/inclinaison.js?v=7" defer></script>
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="js/menu.js?v=3" defer></script>
+        <script src="js/menu.js?v=7" defer></script>
     </head>
     <body>
         <!-- ===== EN-TÊTE (reste collé en haut) ===== -->
@@ -237,6 +237,89 @@
                         <p>Nous les emballons nous-mêmes, comme le café vert Vélo en sac de 20&nbsp;kg.</p>
                     </li>
                 </ol>
+            </section>
+
+            <!-- ===== NOS ORIGINES : carte du trajet des produits ===== -->
+            <section id="origines" class="section">
+                <div class="origines">
+                    <!-- Colonne texte -->
+                    <div class="origines-texte">
+                        <p class="etiquette"><span class="point"></span> Nos origines</p>
+                        <h2>De la Chine jusqu'en Algérie.</h2>
+                        <p class="origines-phrase">Nos produits sont sélectionnés auprès de fournisseurs internationaux, puis acheminés jusqu'en Algérie.</p>
+
+                        <!-- Les cartes d'info : une par pays d'origine.
+                             POUR AJOUTER UN PAYS : copier le <li> ci-dessous et changer le pays et le produit. -->
+                        <ul class="origines-liste">
+                            <li class="origine-info">
+                                <span class="origine-pastille" aria-hidden="true"></span>
+                                <span>
+                                    <strong>Chine</strong>
+                                    <span class="origine-produit">Thé vert (Timimoune Rahma)</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Colonne carte (passe au-dessus du texte sur téléphone) -->
+                    <div class="carte-monde">
+                        <!-- La carte en SVG, 800 × 310.
+                             Pour placer un lieu : x = (longitude + 20) × 5 ; y = (60 − latitude) × 5
+                             (ex. Alger : longitude 3,06 et latitude 36,75 → x = 115,3 ; y = 116,25) -->
+                        <svg class="carte-svg" viewBox="0 0 800 310" role="img" aria-labelledby="carte-titre">
+                            <title id="carte-titre">Carte : trajet des produits, de la Chine jusqu'à Alger, siège de l'entreprise</title>
+                            <defs>
+                                <!-- Motif de petits points : il remplit les terres -->
+                                <pattern id="points-terre" width="8" height="8" patternUnits="userSpaceOnUse">
+                                    <circle class="carte-point-terre" cx="4" cy="4" r="1.7"/>
+                                </pattern>
+                            </defs>
+
+                            <!-- Les terres (formes simplifiées) puis les mers fermées (mer Noire, mer Caspienne) -->
+                            <path class="carte-terre" d="M15,225 25,245 35,260 60,277.5 75,275 125,280 145,280 145,295 160,325 310,325 320,300 340,275 355,250 355,240 315,240 290,210 275,180 270,160 260,143.5 225,142.5 200,140 155,135 150,114 100,121 70,120 50,150 20,160 15,195ZM55,85 55,115 70,119 90,116.5 100,106.5 115,90 116,83.5 130,85 140,80 150,80 160,90 177.5,100 180,110 192.5,100 180,92.5 167.5,82 161.5,74 168.5,71.5 175,75 195,90 200,100 212.5,117.5 220,110 215,97.5 230,95 245,95 240,85 250,70 265,77.5 280,75 290,65 300,60 300,-10 250,-10 250,-2.5 220,2.5 205,17.5 205,25 170,30 145,30 140,22.5 141,15 152.5,11.5 152.5,22.5 135,32.5 120,40 110,45 92.5,51.5 77.5,57.5 92.5,67.5 92.5,82.5ZM140,10 155,10 165,22.5 180,20 185,10 195,0 190,-10 125,-10 125,10ZM72.5,50 107.5,45 108.5,36 100,32.5 92.5,25 90,15 91,12 80,7 72.5,7.5 70,17.5 75,25 85,26.5 77.5,33.5 77.5,40 75,41.5 85,43ZM50,42.5 70,40 70,27.5 60,23.5 50,30ZM175,116.5 178,108.5 162,110ZM141,105 149,105 148,85 143,85.5ZM274.5,152.5 282.5,170 292.5,185 302.5,205 315,235 325,236.5 342.5,230 360,220 375,212.5 389,205 399,187.5 392.5,182 382.5,177.5 381.5,168.5 375,172.5 358,180 355,170 350,167.5 341.5,157.5 340,150 295,140 280,135 277.5,135ZM230,100 235,115 280,119 277.5,135 271.5,144 275,152.5 295,150 340,150 352.5,155 357.5,161 370,166.5 381.5,164 387.5,171.5 407.5,174 432.5,173 440,181.5 450,195 464,195 465,205 467.5,220 472.5,235 480,250 487.5,260 495,252.5 500,235 501.5,221 511.5,215 525,202.5 535,192.5 545,190 557.5,187.5 562.5,197.5 571.5,210 572.5,220 587.5,217.5 592.5,235 592.5,250 591.5,260 601.5,270 602.5,282.5 617.5,293.5 621,293 617.5,280 615,272.5 607.5,265 600,252.5 596,247.5 600,232.5 605,236.5 615,245 622.5,247.5 625,257 633.5,248 645,241 646.5,232.5 644,223 632.5,212.5 629,205 635,195 640,192.5 650,195 655,192.5 667.5,189 685,182.5 697.5,172.5 702.5,162.5 710,150 705,142.5 702.5,135 695,125 702.5,117.5 712.5,113.5 705,111 692.5,110 690,105 705,96 710,97.5 706,105 720,101 725,110 732.5,127.5 746.5,124 747.5,115 742.5,107.5 748.5,96 753,87.5 765,86 777.5,81 790,70 801.5,57.5 804,40 805,33.5 795,30 785,30 776,26 788.5,18 800,12.5 810,5 825,2.5 825,-10 300,-10 300,60 290,65 280,75 290,77.5 300,82.5 308.5,87.5 307.5,92.5 290,95 275,90 255,94.5 245,95ZM499,270 509,265 505,251 500,252ZM592.5,292.5 605,312.5 612.5,325 629,325 630,317.5 620,305 602.5,290 587.5,274 576.5,272ZM645,292.5 650,307.5 652.5,315 670,320 680,317.5 687.5,297.5 695,275 685,265 677.5,275 665,284 655,291 648,290ZM700,220 702.5,227.5 707.5,237.5 712.5,250 710,265 725,270 732.5,265 727.5,250 720,235 707.5,230 711,217.5 710,207.5 700,207.5ZM701,185 705,190 709.5,175 707.5,173.5ZM650,209 655,201.5 650,199.5 643,204ZM748.5,135 755,144 760,134 775,132.5 780,129 800,125 805,120 807.5,107.5 810,100 806.5,92.5 800,97.5 798.5,110 787.5,115 780,120 765,122.5 755,127.5 748.5,132.5ZM800,90 807.5,87.5 827.5,83.5 820,77.5 808.5,72.5 800,85Z"/>
+                            <path class="carte-eau" d="M237.5,87.5 240,94 255,94.5 275,90 290,95 307.5,92.5 308.5,87.5 300,82.5 290,77.5 285,73.5 275,75 267.5,78 262.5,73 252.5,67.5 248,73.5 243,80ZM338,91.5 347.5,98.5 345,105 347.5,112.5 355,116.5 369.5,113.5 369.5,105.5 365,100 363.5,90 356.5,85 355,77.5 365,73.5 360,66 345,67.5 335,80Z"/>
+
+                            <!-- ===== Un pays d'origine = un groupe <g class="origine"> =====
+                                 POUR AJOUTER UN PAYS :
+                                 1. copier tout ce groupe et changer id="trajet-chine" (ex. id="trajet-bresil")
+                                    ainsi que href="#trajet-chine" dans <mpath> ;
+                                 2. calculer x et y du pays avec la formule ci-dessus ;
+                                 3. dans le chemin d, remplacer « 620,125 » (départ) par les x,y du pays,
+                                    garder « 115.3,116.25 » (arrivée : Alger), et placer le point du milieu
+                                    (après Q) plus haut que les deux pour que la ligne fasse une courbe ;
+                                 4. mettre les mêmes x,y dans cx et cy des deux cercles ;
+                                 5. ajouter son nom par-dessus la carte (voir .carte-nom plus bas)
+                                    et sa carte d'info dans la liste .origines-liste. -->
+                            <g class="origine">
+                                <!-- Le trajet : une courbe (Q) de la Chine jusqu'à Alger, en pointillés -->
+                                <path id="trajet-chine" class="trajet" d="M620,125 Q368,10 115.3,116.25"/>
+                                <!-- Le petit point qui avance le long du trajet (animateMotion suit le chemin) -->
+                                <circle class="trajet-point" r="5">
+                                    <animateMotion dur="5s" repeatCount="indefinite">
+                                        <mpath href="#trajet-chine"/>
+                                    </animateMotion>
+                                </circle>
+                                <!-- Le point du pays, avec un cercle qui « pulse » autour -->
+                                <circle class="point-pulsation" cx="620" cy="125" r="8"/>
+                                <circle class="point-pays" cx="620" cy="125" r="8"/>
+                            </g>
+
+                            <!-- Alger : siège de l'entreprise (point d'arrivée de tous les trajets) -->
+                            <circle class="point-alger-halo" cx="115.3" cy="116.25" r="16"/>
+                            <circle class="point-alger" cx="115.3" cy="116.25" r="9"/>
+                        </svg>
+
+                        <!-- Les noms, en HTML par-dessus la carte : ils restent lisibles sur téléphone.
+                             left = x ÷ 800 × 100 % ; top = y ÷ 310 × 100 % -->
+                        <p class="carte-nom carte-nom-alger" style="left: 14.4%; top: 37.5%">
+                            <strong>Alger</strong>
+                            <span>Siège de l'entreprise</span>
+                        </p>
+                        <p class="carte-nom" style="left: 77.5%; top: 40.3%">
+                            <strong>Chine</strong>
+                        </p>
+                    </div>
+                </div>
             </section>
 
             <!-- ===== APPEL VERS LA PAGE PRODUITS ===== -->
