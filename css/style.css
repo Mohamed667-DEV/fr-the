@@ -3,18 +3,60 @@
    Les 3 couleurs du logo, rangées dans des variables
    ===================================================== */
 :root {
-  --noir: #151a16;        /* couleur 1 du logo : fonds */
-  --vert: #4a6350;        /* couleur 2 du logo : boutons, détails */
-  --vert-clair: #8fae7c;  /* couleur 3 du logo : accents, survol */
+  /* Les 3 couleurs du logo : elles ne changent jamais */
+  --noir: #151a16;        /* couleur 1 du logo */
+  --vert: #4a6350;        /* couleur 2 du logo */
+  --vert-clair: #8fae7c;  /* couleur 3 du logo */
+  --clair: #e9eee6;       /* nuance très claire, pour le texte posé sur du vert */
 
-  /* Nuances des mêmes couleurs, pour les surfaces et le texte */
-  --noir-carte: #1c231e;
+  /* Les couleurs de RÔLE : c'est elles que le site utilise.
+     Elles changent selon le mode (sombre ici, clair plus bas). */
+  color-scheme: dark;     /* barres de défilement et listes déroulantes sombres */
+  --fond: var(--noir);                     /* fond de la page */
+  --surface: #1c231e;                      /* cartes, formulaire */
+  --discret: #1c231e;                      /* le grand mot « FR THÉ » en fond */
   --bordure: #2c3630;
-  --texte: #e9eee6;
+  --texte: var(--clair);
   --texte-doux: #a7b4a3;
+  --titre: var(--clair);
+  --accent: var(--vert-clair);             /* étiquettes, liens, bouton plein */
+  --sur-accent: var(--noir);               /* texte posé sur la couleur accent */
+  --entete-fond: rgba(21, 26, 22, 0.8);    /* --noir un peu transparent */
+  --appel-debut: var(--vert);              /* début du dégradé du bloc « appel » */
+  --halo: rgba(74, 99, 80, 0.35);          /* lumière verte (--vert transparent) */
+  --halo-fort: rgba(74, 99, 80, 0.45);
+  --halo-opacite: 0.7;
+  --ombre: rgba(0, 0, 0, 0.6);             /* ombre des paquets */
+
+  /* Les polices : la version arabe les remplace par Cairo (voir en bas du fichier) */
+  --police-texte: 'Inter', Arial, sans-serif;
+  --police-titre: 'Space Grotesk', Arial, sans-serif;
+  --police-slogan: 'Instrument Serif', Georgia, serif;
 
   --rayon: 20px;
   --largeur: 1200px;
+}
+
+/* ===== Mode clair =====
+   Le script js/theme.js met data-theme="clair" sur la balise <html> :
+   on change seulement la valeur des variables de rôle, tout le site suit. */
+:root[data-theme="clair"] {
+  color-scheme: light;
+  --fond: #f5f2e9;                         /* crème très clair */
+  --surface: #fffdf8;
+  --discret: #ebe7db;
+  --bordure: #dcd7c8;
+  --texte: var(--noir);
+  --texte-doux: #4d5a50;
+  --titre: var(--vert);
+  --accent: var(--vert);
+  --sur-accent: #f5f2e9;
+  --entete-fond: rgba(245, 242, 233, 0.85);
+  --appel-debut: #dce6d4;                  /* --vert-clair très éclairci */
+  --halo: rgba(143, 174, 124, 0.25);       /* --vert-clair transparent */
+  --halo-fort: rgba(143, 174, 124, 0.3);
+  --halo-opacite: 0.25;
+  --ombre: rgba(21, 26, 22, 0.25);
 }
 
 /* ===== Règles générales ===== */
@@ -28,9 +70,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--noir);
+  background: var(--fond);
   color: var(--texte);
-  font-family: 'Inter', Arial, sans-serif;
+  transition: background-color 0.3s, color 0.3s;  /* changement de mode en douceur */
+  font-family: var(--police-texte);
   line-height: 1.6;
 }
 
@@ -44,9 +87,10 @@ a {
 }
 
 h1, h2, h3 {
-  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-family: var(--police-titre);
   line-height: 1.05;
   margin: 0;
+  color: var(--titre);
 }
 
 h2 {
@@ -66,14 +110,14 @@ h2 {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--vert-clair);
+  color: var(--accent);
 }
 
 .point {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--vert-clair);
+  background: var(--accent);
 }
 
 /* ===== Boutons ===== */
@@ -89,13 +133,37 @@ h2 {
 }
 
 .bouton-plein {
-  background: var(--vert-clair);
-  color: var(--noir);
+  position: relative;   /* repère pour placer le reflet */
+  overflow: hidden;     /* le reflet est coupé aux bords du bouton */
+  background: var(--accent);
+  color: var(--sur-accent);
 }
 
 .bouton-plein:hover {
-  background: var(--texte);
   transform: translateY(-3px);
+}
+
+/* Le reflet : une bande claire et penchée, cachée à gauche du bouton */
+.bouton-plein::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  /* --texte (#e9eee6) en transparence : rgba(233, 238, 230, ...) */
+  background: linear-gradient(90deg, transparent, rgba(233, 238, 230, 0.6), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  pointer-events: none; /* le reflet ne gêne pas le clic */
+}
+
+/* Au survol, le reflet traverse le bouton une fois */
+.bouton-plein:hover::after {
+  animation: brillance 0.8s ease-out;
+}
+
+@keyframes brillance {
+  to { transform: translateX(300%) skewX(-20deg); }
 }
 
 .bouton-contour {
@@ -105,8 +173,8 @@ h2 {
 }
 
 .bouton-contour:hover {
-  border-color: var(--vert-clair);
-  color: var(--vert-clair);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .lien-fleche {
@@ -116,7 +184,7 @@ h2 {
 }
 
 .lien-fleche:hover {
-  color: var(--vert-clair);
+  color: var(--accent);
 }
 
 /* ===== En-tête collé en haut ===== */
@@ -129,13 +197,124 @@ h2 {
   align-items: center;
   gap: 24px;
   padding: 14px 40px;
-  background: rgba(21, 26, 22, 0.8);
+  background: var(--entete-fond);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bordure);
 }
 
 .logo img {
   height: 44px;
+}
+
+/* Le menu prend la place libre au milieu : le bouton soleil/lune
+   et « Nous contacter » restent ensemble à droite */
+.entete nav {
+  margin: 0 auto;
+}
+
+/* Le sélecteur de langue et le bouton de mode, côte à côte */
+.entete-outils {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ===== Menu burger =====
+   Sur grand écran, la case à cocher et l'icône ☰ sont cachées.
+   « display: contents » fait comme si la boîte .menu n'existait pas :
+   le menu, les outils et le bouton se placent directement dans le header. */
+.menu {
+  display: contents;
+}
+
+.menu-case,
+.menu-bouton {
+  display: none;
+}
+
+/* ===== Sélecteur de langue FR | ع ===== */
+.langues {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.langues a {
+  padding: 4px 6px;
+  text-decoration: none;
+  color: var(--texte-doux);
+  transition: color 0.3s;
+}
+
+.langues a:hover,
+.langues a:focus-visible {
+  color: var(--accent);
+}
+
+/* La langue de la page actuelle est mise en avant */
+.langues a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* La lettre arabe s'affiche avec une police arabe, même sur les pages françaises */
+.langues a[lang="ar"] {
+  font-family: 'Cairo', Tahoma, sans-serif;
+  font-size: 1.05rem;
+}
+
+.langues span {
+  color: var(--bordure);
+}
+
+/* ===== Bouton mode clair / sombre ===== */
+.theme-bouton {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--bordure);
+  background: transparent;
+  color: var(--texte);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.theme-bouton:hover,
+.theme-bouton:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(20deg);
+}
+
+.theme-bouton svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mode sombre : on montre le soleil (pour passer en clair) */
+.icone-lune {
+  display: none;
+}
+
+/* Mode clair : on montre la lune (pour passer en sombre) */
+[data-theme="clair"] .icone-soleil {
+  display: none;
+}
+
+[data-theme="clair"] .icone-lune {
+  display: block;
 }
 
 nav ul {
@@ -147,6 +326,7 @@ nav ul {
 }
 
 nav a {
+  position: relative;   /* repère pour placer la ligne */
   text-decoration: none;
   font-size: 0.95rem;
   color: var(--texte-doux);
@@ -155,7 +335,28 @@ nav a {
 
 nav a:hover,
 nav a.actif {
-  color: var(--vert-clair);
+  color: var(--accent);
+}
+
+/* La ligne verte sous le lien : écrasée à 0 de large au départ */
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;   /* elle se dessine de gauche à droite */
+  transition: transform 0.3s ease-out;
+}
+
+/* Au survol (ou au clavier), la ligne reprend toute sa largeur */
+nav a:hover::after,
+nav a:focus-visible::after,
+nav a.actif::after {
+  transform: scaleX(1);
 }
 
 /* ===== HERO ===== */
@@ -171,7 +372,7 @@ nav a.actif {
   padding: 60px 40px 140px;
   max-width: var(--largeur);
   margin: 0 auto;
-  background: radial-gradient(ellipse closest-side at 75% 45%, rgba(74, 99, 80, 0.35), transparent);
+  background: radial-gradient(ellipse closest-side at 75% 45%, var(--halo), transparent);
 }
 
 /* Le grand mot en fond, très discret (comme "FORM" sur l'inspiration) */
@@ -181,11 +382,11 @@ nav a.actif {
   left: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
-  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-family: var(--police-titre);
   font-weight: 700;
   font-size: 22vw;
   white-space: nowrap;
-  color: var(--noir-carte);
+  color: var(--discret);
   z-index: -1;
   pointer-events: none;
 }
@@ -195,6 +396,19 @@ nav a.actif {
   text-transform: uppercase;
   letter-spacing: -0.03em;
   margin-bottom: 24px;
+}
+
+/* Chaque mot du titre monte et apparaît, un peu après le précédent :
+   le retard = rang du mot (--i) × 0,12 s */
+.mot {
+  display: inline-block;   /* nécessaire pour pouvoir le déplacer */
+  animation: mot 0.6s ease-out both;
+  animation-delay: calc(0.2s + var(--i) * 0.12s);
+}
+
+@keyframes mot {
+  from { opacity: 0; transform: translateY(0.4em); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .hero-intro {
@@ -234,7 +448,7 @@ nav a.actif {
   inset: 0;
   border-radius: 50%;
   background: radial-gradient(circle, var(--vert) 0%, transparent 65%);
-  opacity: 0.7;
+  opacity: var(--halo-opacite);
 }
 
 .visuel {
@@ -254,7 +468,7 @@ nav a.actif {
   max-width: 100%;
   object-fit: contain;
   /* drop-shadow suit la forme du paquet détouré (box-shadow ferait un rectangle) */
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 30px 40px var(--ombre));
   animation: flotte 6s ease-in-out infinite;
 }
 
@@ -287,7 +501,7 @@ nav a.actif {
 }
 
 .onglets label span {
-  margin-right: 8px;
+  margin-inline-end: 8px;     /* marge après le numéro (à droite en FR, à gauche en AR) */
   color: var(--vert);
 }
 
@@ -300,14 +514,14 @@ nav a.actif {
 #choix-2:checked ~ .onglets label[for="choix-2"],
 #choix-3:checked ~ .onglets label[for="choix-3"] {
   color: var(--texte);
-  border-top-color: var(--vert-clair);
+  border-top-color: var(--accent);
 }
 
 /* Contour visible quand on navigue au clavier (touche Tab) */
 #choix-1:focus-visible ~ .onglets label[for="choix-1"],
 #choix-2:focus-visible ~ .onglets label[for="choix-2"],
 #choix-3:focus-visible ~ .onglets label[for="choix-3"] {
-  outline: 2px solid var(--vert-clair);
+  outline: 2px solid var(--accent);
   outline-offset: 6px;
 }
 
@@ -326,7 +540,7 @@ nav a.actif {
 }
 
 .bandeau span {
-  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-family: var(--police-titre);
   font-size: 1.6rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -367,10 +581,36 @@ nav a.actif {
 
 .chiffres b {
   display: block;
-  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-family: var(--police-titre);
   font-size: 3.5rem;
   line-height: 1;
-  color: var(--vert-clair);
+  color: var(--accent);
+}
+
+/* Les chiffres qui comptent depuis 0.
+   @property déclare --nombre comme un nombre entier : le navigateur
+   peut alors l'animer de 0 à la valeur finale (sans @property,
+   il sauterait directement à la fin). */
+@property --nombre {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.compte {
+  --nombre: var(--cible);          /* par défaut : le chiffre final */
+  counter-reset: nombre var(--nombre);
+}
+
+/* Le chiffre affiché à l'écran vient d'un compteur CSS.
+   Le « / "" » le cache aux lecteurs d'écran, qui lisent le vrai chiffre caché dans le HTML */
+.compte::after {
+  content: counter(nombre);        /* pour les navigateurs plus anciens */
+  content: counter(nombre) / "";
+}
+
+@keyframes compte {
+  from { --nombre: 0; }
 }
 
 /* Les 4 cartes d'activités */
@@ -381,16 +621,19 @@ nav a.actif {
 }
 
 .carte {
-  background: var(--noir-carte);
+  background: var(--surface);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon);
   padding: 32px 28px;
-  transition: transform 0.3s, border-color 0.3s;
+  /* --rx et --ry sont calculés par js/inclinaison.js selon la position de la souris
+     (0deg par défaut : la carte est à plat) */
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.3s ease-out, border-color 0.3s;
 }
 
 .carte:hover {
-  transform: translateY(-6px);
-  border-color: var(--vert-clair);
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+  border-color: var(--accent);
 }
 
 .numero {
@@ -398,7 +641,7 @@ nav a.actif {
   margin-bottom: 48px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--vert-clair);
+  color: var(--accent);
 }
 
 .carte h3 {
@@ -421,7 +664,7 @@ nav a.actif {
   flex-wrap: wrap;
   padding: 56px;
   border-radius: var(--rayon);
-  background: linear-gradient(135deg, var(--vert) 0%, var(--noir-carte) 100%);
+  background: linear-gradient(135deg, var(--appel-debut) 0%, var(--surface) 100%);
 }
 
 .appel h2 {
@@ -459,7 +702,7 @@ nav a.actif {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--vert-clair);
+  color: var(--accent);
 }
 
 .contact a {
@@ -467,7 +710,81 @@ nav a.actif {
 }
 
 .contact a:hover {
-  color: var(--vert-clair);
+  color: var(--accent);
+}
+
+/* ===== Notre savoir-faire : les 3 étapes ===== */
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.etape {
+  position: relative;
+}
+
+/* La ligne qui relie les étapes : chaque étape (sauf la dernière)
+   trace un trait depuis son icône jusqu'à l'icône de la suivante */
+.etape:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 32px;                          /* milieu de l'icône (64px / 2) */
+  inset-inline-start: 64px;           /* part du bord de l'icône (left en FR, right en AR) */
+  width: calc(100% - 64px + 40px);    /* largeur de l'étape - icône + écart (gap) */
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--vert));
+}
+
+/* L'icône dans un rond */
+.etape-icone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+/* Le dessin SVG prend la couleur du texte (currentColor) */
+.etape-icone svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Le gros numéro */
+.etape-numero {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--police-titre);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--vert);
+}
+
+.etape h3 {
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.etape p {
+  max-width: 320px;
+  margin: 0;
+  color: var(--texte-doux);
 }
 
 /* ===== Page produits : vitrine (inspirée de Morpho) ===== */
@@ -488,16 +805,17 @@ html:has(.page-vitrine) {
   grid-template-columns: 1fr minmax(0, 440px) 1fr;
   align-items: center;
   gap: 40px;
-  padding: 60px 80px 110px 120px;
+  padding-block: 60px 110px;     /* haut, bas */
+  padding-inline: 120px 80px;    /* début (place pour le compteur), fin */
   border-bottom: 1px solid var(--bordure);
   /* lumière verte derrière le produit */
-  background: radial-gradient(ellipse closest-side at 50% 50%, rgba(74, 99, 80, 0.45), transparent);
+  background: radial-gradient(ellipse closest-side at 50% 50%, var(--halo-fort), transparent);
 }
 
 /* Compteur vertical à gauche : 01 / 03 */
 .compteur {
   position: absolute;
-  left: 40px;
+  inset-inline-start: 40px;   /* au début de la ligne : à gauche en FR, à droite en AR */
   top: 50%;
   transform: translateY(-50%);
   display: flex;
@@ -516,7 +834,7 @@ html:has(.page-vitrine) {
 .compteur-ligne {
   width: 1px;
   height: 120px;
-  background: linear-gradient(var(--vert-clair), var(--bordure));
+  background: linear-gradient(var(--accent), var(--bordure));
 }
 
 .compteur-nom {
@@ -564,7 +882,7 @@ html:has(.page-vitrine) {
   max-width: 100%;
   max-height: 64vh;
   /* l'ombre suit la forme du paquet détouré */
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 30px 40px var(--ombre));
   transform: rotate(-3deg);
   transition: transform 0.6s;
 }
@@ -580,20 +898,20 @@ html:has(.page-vitrine) {
   height: 26px;
   margin-top: 36px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+  background: radial-gradient(ellipse, var(--ombre) 0%, transparent 70%);
   animation: ombre 6s ease-in-out infinite;
 }
 
 /* La phrase en italique à droite */
 .scene-droite {
   align-self: end;
-  text-align: right;
+  text-align: end;            /* collé à la fin de la ligne */
   padding-bottom: 40px;
 }
 
 .slogan {
   margin: 0 0 18px;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--police-slogan);
   font-style: italic;
   font-size: clamp(2rem, 3.4vw, 3.4rem);
   line-height: 1.05;
@@ -607,14 +925,14 @@ html:has(.page-vitrine) {
   letter-spacing: 0.2em;
   line-height: 1.8;
   text-transform: uppercase;
-  color: var(--vert-clair);
+  color: var(--accent);
 }
 
 /* La ligne du bas : "Produit suivant" et "01 —— Le thé" */
 .scene-bas {
   position: absolute;
-  left: 120px;
-  right: 110px;
+  inset-inline-start: 120px;
+  inset-inline-end: 110px;
   bottom: 36px;
   display: flex;
   justify-content: space-between;
@@ -665,11 +983,212 @@ footer p {
   margin: 0;
 }
 
+/* ===== Page contact : formulaire ===== */
+.contact-page {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+.contact-page h1 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  margin: 0 0 20px;
+}
+
+/* Les coordonnées en colonne sur la page contact */
+.contact-liste {
+  grid-template-columns: 1fr 1fr;
+}
+
+.formulaire {
+  position: relative;   /* repère pour le champ anti-spam caché */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 36px;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Les éléments qui prennent toute la largeur du formulaire */
+.champ-large {
+  grid-column: 1 / -1;
+}
+
+.champ label,
+.champ legend {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+fieldset.champ {
+  border: none;
+  padding: 0;
+}
+
+fieldset.champ legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.formulaire input[type="text"],
+.formulaire input[type="email"],
+.formulaire input[type="tel"],
+.formulaire select,
+.formulaire textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--fond);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  font: inherit;
+  transition: border-color 0.3s;
+}
+
+.formulaire textarea {
+  resize: vertical;
+}
+
+.formulaire input:focus,
+.formulaire select:focus,
+.formulaire textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.choix-produits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+/* Les cases à cocher sont dans un .champ : on annule le style
+   des étiquettes (majuscules, vert) pour garder un texte normal */
+.champ .case {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--texte-doux);
+}
+
+.case input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.formulaire-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.formulaire .bouton {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.mention {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+/* Le champ anti-spam reste caché aux visiteurs */
+/* « .formulaire input.piege » a le même poids que « .formulaire input[type="text"] »
+   (qui donne width: 100%) et vient plus bas dans le fichier : c'est donc elle qui gagne */
+.formulaire input.piege {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ===== Page merci (après l'envoi du formulaire) ===== */
+.merci {
+  min-height: calc(100vh - 73px - 90px);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.merci h1 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  margin: 0 0 16px;
+}
+
+.merci .hero-boutons {
+  justify-content: center;
+}
+
+.merci-icone {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: var(--vert);
+  color: var(--clair);
+  font-size: 2.2rem;
+  font-weight: 700;
+  animation: apparait 0.8s ease-out both;
+}
+
+/* ===== Texte lu par les lecteurs d'écran mais invisible à l'écran ===== */
+.texte-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ===== Bouton retour en haut ===== */
 .retour-haut {
   position: fixed;
   bottom: 24px;
-  right: 24px;
+  inset-inline-end: 24px;    /* à droite en FR, à gauche en AR */
   z-index: 20;
   width: 50px;
   height: 50px;
@@ -678,7 +1197,7 @@ footer p {
   align-items: center;
   border-radius: 50%;
   background: var(--vert);
-  color: var(--texte);
+  color: var(--clair);
   font-size: 1.4rem;
   font-weight: 700;
   text-decoration: none;
@@ -718,6 +1237,37 @@ footer p {
     animation-timeline: view();
     animation-range: entry 0% entry 35%;
   }
+
+  /* Les chiffres comptent de 0 à leur valeur pendant qu'ils entrent à l'écran */
+  .compte {
+    animation: compte linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 45%;
+  }
+
+  /* La liste des étapes n'apparaît pas d'un bloc :
+     ce sont les étapes qui apparaissent, l'une après l'autre */
+  .section > .etapes {
+    animation: none;
+  }
+
+  .etape {
+    animation: apparait linear both;
+    animation-timeline: view();
+  }
+
+  /* Chaque étape commence son apparition un peu plus tard que la précédente */
+  .etape:nth-child(1) {
+    animation-range: entry 0% entry 60%;
+  }
+
+  .etape:nth-child(2) {
+    animation-range: entry 40% entry 100%;
+  }
+
+  .etape:nth-child(3) {
+    animation-range: entry 80% cover 40%;
+  }
 }
 
 /* Si la personne a demandé moins d'animations dans son système */
@@ -729,13 +1279,18 @@ footer p {
   html {
     scroll-behavior: auto;
   }
+  /* Les cartes restent à plat */
+  .carte,
+  .carte:hover {
+    transform: none;
+  }
 }
 
 /* ===== Tablette ===== */
 @media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
-    text-align: left;
+    text-align: start;
     padding-bottom: 160px;
   }
 
@@ -756,8 +1311,9 @@ footer p {
   .scene {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding: 60px 40px 110px 100px;
-    text-align: left;
+    padding-block: 60px 110px;
+    padding-inline: 100px 40px;
+    text-align: start;
   }
 
   .scene-produit {
@@ -765,7 +1321,7 @@ footer p {
   }
 
   .scene-droite {
-    text-align: left;
+    text-align: start;
     padding-bottom: 0;
   }
 
@@ -775,26 +1331,163 @@ footer p {
 
 
   .scene-bas {
-    left: 100px;
-    right: 90px;
+    inset-inline-start: 100px;
+    inset-inline-end: 90px;
   }
 
   .entete .bouton-contour {
     display: none;
   }
+
+  .contact-page {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===== Téléphone ===== */
 @media (max-width: 700px) {
+  /* ----- Menu burger ----- */
+
+  /* Le header : logo d'un côté, icône ☰ de l'autre */
   .entete {
+    padding: 12px 20px;
+    background: var(--fond);
+    /* le flou (backdrop-filter) enfermerait le menu « fixed » dans le header :
+       on l'enlève pour que le menu puisse couvrir tout l'écran */
+    backdrop-filter: none;
+  }
+
+  /* Le logo et l'icône restent au-dessus du menu ouvert */
+  .logo,
+  .menu-bouton {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* La case à cocher est invisible mais reste utilisable au clavier (Tab puis Espace) */
+  .menu-case {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  /* L'icône ☰ : un rond de 44 px, assez grand pour le doigt */
+  .menu-bouton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--bordure);
+    color: var(--texte);
+    cursor: pointer;
+  }
+
+  .menu-bouton svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Fermé : on voit ☰. Ouvert (case cochée) : on voit ✕ */
+  .icone-croix {
+    display: none;
+  }
+
+  .menu-case:checked + .menu-bouton .icone-burger {
+    display: none;
+  }
+
+  .menu-case:checked + .menu-bouton .icone-croix {
+    display: block;
+  }
+
+  /* Contour visible quand on arrive sur l'icône au clavier */
+  .menu-case:focus-visible + .menu-bouton {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Le menu plein écran : caché tant que la case n'est pas cochée */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 14px 20px;
+    justify-content: center;
+    align-items: center;
+    gap: 36px;
+    padding: 90px 20px 40px;
+    overflow-y: auto;
+    background: var(--fond);
+    visibility: hidden;   /* caché : ses liens ne sont pas atteignables au clavier */
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  }
+
+  /* « ~ » : le .menu qui suit la case. Case cochée → menu visible */
+  .menu-case:checked ~ .menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Pendant que le menu est ouvert, la page derrière ne défile plus */
+  html:has(.menu-case:checked) {
+    overflow: hidden;
+  }
+
+  /* … et le bouton « retour en haut » ne passe pas par-dessus le menu */
+  html:has(.menu-case:checked) .retour-haut {
+    display: none;
+  }
+
+  /* Les liens, en colonne et en grand */
+  .entete nav {
+    margin: 0;
   }
 
   nav ul {
-    gap: 18px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
+
+  nav a {
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    color: var(--texte);
+  }
+
+  /* Langue et mode clair/sombre, plus grands pour le doigt */
+  .entete-outils {
+    gap: 24px;
+  }
+
+  .langues {
+    font-size: 1.1rem;
+  }
+
+  .langues a {
+    padding: 8px 12px;
+  }
+
+  /* « Nous contacter » (caché sur tablette) revient, dans le menu */
+  .entete .bouton-contour {
+    display: inline-flex;
+    font-size: 1rem;
+    padding: 14px 26px;
+  }
+
+  /* ----- Fin du menu burger ----- */
 
   .hero,
   .section {
@@ -834,6 +1527,45 @@ footer p {
     grid-template-columns: 1fr;
   }
 
+  .formulaire {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  /* Les étapes passent les unes sous les autres :
+     icône à gauche, texte à droite, et la ligne devient verticale */
+  .etapes {
+    grid-template-columns: 1fr;
+  }
+
+  .etape {
+    padding-inline-start: 92px;       /* place pour l'icône (64px) + un espace */
+  }
+
+  .etape-icone {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+  }
+
+  .etape:not(:last-child)::after {
+    top: 64px;                        /* part du bas de l'icône */
+    inset-inline-start: 31px;         /* milieu de l'icône */
+    width: 2px;
+    height: calc(100% - 64px + 40px); /* jusqu'à l'icône suivante */
+    background: linear-gradient(180deg, var(--accent), var(--vert));
+  }
+
+  .etape-numero {
+    font-size: 3rem;
+  }
+
+  /* Le titre rétrécit sur les très petits écrans pour que
+     « CONDITIONNEMENT » ne dépasse pas */
+  .etape h3 {
+    font-size: clamp(1.1rem, 5.5vw, 1.6rem);
+  }
+
   .scene {
     min-height: auto;
     padding: 40px 20px 100px;
@@ -844,8 +1576,8 @@ footer p {
   }
 
   .scene-bas {
-    left: 20px;
-    right: 84px;
+    inset-inline-start: 20px;
+    inset-inline-end: 84px;
   }
 
   .scene-repere span {
@@ -865,4 +1597,73 @@ footer p {
     flex-direction: column;
     text-align: center;
   }
+}
+
+/* =====================================================
+   Version arabe (pages du dossier ar/)
+   Ces pages ont lang="ar" et dir="rtl" sur <html>.
+   Grâce aux propriétés logiques (inset-inline-start, text-align: start…)
+   et à grid/flex, la mise en page s'inverse déjà toute seule :
+   il ne reste ici que ce qui ne peut pas s'inverser automatiquement.
+   ===================================================== */
+
+/* Une police arabe lisible pour tous les textes */
+:root[lang="ar"] {
+  --police-texte: 'Cairo', Tahoma, sans-serif;
+  --police-titre: 'Cairo', Tahoma, sans-serif;
+  --police-slogan: 'Cairo', Tahoma, sans-serif;
+}
+
+/* L'écriture arabe est liée : un espacement entre les lettres les séparerait.
+   !important car beaucoup de règles du site ajoutent un letter-spacing. */
+[lang="ar"] * {
+  letter-spacing: normal !important;
+}
+
+/* Les lettres arabes ont besoin de plus de hauteur de ligne */
+[lang="ar"] h1,
+[lang="ar"] h2,
+[lang="ar"] h3 {
+  line-height: 1.35;
+}
+
+/* Pas d'italique pour l'arabe (il serait simplement penché, peu lisible) */
+[lang="ar"] .slogan {
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* La ligne sous les liens du menu se dessine de droite à gauche */
+[dir="rtl"] nav a::after {
+  transform-origin: right;
+}
+
+/* Le halo vert suit le produit, qui est maintenant à gauche */
+[dir="rtl"] .hero {
+  background: radial-gradient(ellipse closest-side at 25% 45%, var(--halo), transparent);
+}
+
+/* Le bandeau défile dans l'autre sens : en RTL le texte commence à droite */
+[dir="rtl"] .bandeau-piste {
+  animation-name: defile-rtl;
+}
+
+@keyframes defile-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+/* La ligne entre les étapes part de la droite (sur grand écran) */
+@media (min-width: 701px) {
+  [dir="rtl"] .etape:not(:last-child)::after {
+    background: linear-gradient(270deg, var(--accent), var(--vert));
+  }
+}
+
+/* Email et téléphone s'écrivent toujours de gauche à droite */
+[dir="rtl"] .formulaire input[type="email"],
+[dir="rtl"] .formulaire input[type="tel"] {
+  direction: ltr;
+  text-align: right;
 }
