@@ -8,18 +8,22 @@
         <link rel="icon" href="../image/favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="../js/theme.js"></script>
+        <script src="../js/theme.js?v=2"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
-        <link rel="stylesheet" href="../css/style.css">
+        <!-- ?v=2 : numéro de version. Changer ce numéro après une mise à jour du CSS
+             oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
+        <link rel="stylesheet" href="../css/style.css?v=2">
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="../js/menu.js" defer></script>
+        <script src="../js/menu.js?v=2" defer></script>
     </head>
     <body>
         <header id="haut" class="entete">
             <a href="index.html" class="logo">
-                <img src="../image/logo-horizontal.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر">
+                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre) -->
+                <img class="logo-sombre" src="../image/logo-fond-sombre.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر" width="126" height="48">
+                <img class="logo-clair" src="../image/logo-fond-clair.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر" width="126" height="48">
             </a>
             <!-- ===== Menu burger (téléphone) =====
                  La case à cocher cachée retient si le menu est ouvert ;
@@ -76,7 +80,8 @@
         </main>
 
         <footer>
-            <img src="../image/logo-horizontal.png" alt="FR Thé">
+            <img class="logo-sombre" src="../image/logo-fond-sombre.png" alt="FR Thé" width="105" height="40">
+            <img class="logo-clair" src="../image/logo-fond-clair.png" alt="FR Thé" width="105" height="40">
             <p>&copy; 2026 <bdi>SARL FR Thé import export</bdi>. جميع الحقوق محفوظة.</p>
         </footer>
     </body>

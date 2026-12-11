@@ -9,23 +9,27 @@
         <link rel="icon" href="../image/favicon.ico" sizes="any">
         <link rel="icon" href="../image/favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
-        <meta name="description" content="SARL FR Thé import export، بالشراقة (الجزائر العاصمة): استيراد وتوضيب وتغليف البن الأخضر والشاي والتوابل والسكر.">
+        <meta name="description" content="SARL FR Thé import export، المقر الاجتماعي بالشراقة (الجزائر العاصمة): استيراد البن الأخضر والشاي والتوابل والسكر، وتوضيبها وتغليفها في وحدة الإنتاج بالرويبة.">
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="../js/theme.js"></script>
+        <script src="../js/theme.js?v=2"></script>
         <!-- Police Google arabe : Cairo -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
-        <link rel="stylesheet" href="../css/style.css">
-        <script src="../js/inclinaison.js" defer></script>
+        <!-- ?v=2 : numéro de version. Changer ce numéro après une mise à jour du CSS
+             oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
+        <link rel="stylesheet" href="../css/style.css?v=2">
+        <script src="../js/inclinaison.js?v=2" defer></script>
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="../js/menu.js" defer></script>
+        <script src="../js/menu.js?v=2" defer></script>
     </head>
     <body>
         <!-- ===== EN-TÊTE ===== -->
         <header id="haut" class="entete">
             <a href="index.html" class="logo">
-                <img src="../image/logo-horizontal.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر">
+                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre) -->
+                <img class="logo-sombre" src="../image/logo-fond-sombre.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر" width="126" height="48">
+                <img class="logo-clair" src="../image/logo-fond-clair.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر" width="126" height="48">
             </a>
             <!-- ===== Menu burger (téléphone) =====
                  La case à cocher cachée retient si le menu est ouvert ;
@@ -128,7 +132,7 @@
                     <h2>شركة جزائرية، من الاستيراد إلى التغليف.</h2>
                     <div>
                         <!-- bdi : isole le nom latin pour qu'il ne perturbe pas le sens de la phrase arabe -->
-                        <p><bdi>SARL FR Thé import export</bdi> شركة مقرها الشراقة، بالجزائر العاصمة. تستورد البن الأخضر والشاي ومواد غذائية أخرى، وتقوم بتوضيبها وتغليفها بنفسها.</p>
+                        <p><bdi>SARL FR Thé import export</bdi> شركة مقرها الاجتماعي بالشراقة، بالجزائر العاصمة. تستورد البن الأخضر والشاي ومواد غذائية أخرى، وتقوم بتوضيبها وتغليفها بنفسها في وحدة الإنتاج بالرويبة.</p>
                         <ul class="chiffres">
                             <li><b class="compte" style="--cible: 4"><span class="texte-cache">4</span></b> أصناف من المنتجات</li>
                             <li><b class="compte" style="--cible: 3"><span class="texte-cache">3</span></b> مراحل: الاستيراد، التوضيب، التغليف</li>
@@ -184,7 +188,7 @@
                         </span>
                         <span class="etape-numero">02</span>
                         <h3>التوضيب</h3>
-                        <p>نقوم بأنفسنا بتوضيب المنتجات المستوردة، في الشراقة.</p>
+                        <p>نقوم بأنفسنا بتوضيب المنتجات المستوردة، في وحدة الإنتاج بالرويبة.</p>
                     </li>
                     <li class="etape">
                         <span class="etape-icone" aria-hidden="true">
@@ -214,7 +218,7 @@
                 <h2>لنتحدث عن طلبيتكم</h2>
                 <ul class="contact">
                     <li>
-                        <span class="contact-titre">العنوان</span>
+                        <span class="contact-titre">المقر الاجتماعي</span>
                         حي كاوش، القطعة 17، الشراقة، الجزائر العاصمة، الجزائر
                     </li>
                     <li>
@@ -235,7 +239,8 @@
         </main>
 
         <footer>
-            <img src="../image/logo-horizontal.png" alt="FR Thé">
+            <img class="logo-sombre" src="../image/logo-fond-sombre.png" alt="FR Thé" width="105" height="40">
+            <img class="logo-clair" src="../image/logo-fond-clair.png" alt="FR Thé" width="105" height="40">
             <p>&copy; 2026 <bdi>SARL FR Thé import export</bdi>. جميع الحقوق محفوظة.</p>
         </footer>
 

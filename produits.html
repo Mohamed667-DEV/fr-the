@@ -9,18 +9,22 @@
         <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
         <meta name="description" content="Les produits de SARL FR Thé : thé vert de Chine Timimoune Rahma, café vert Vélo, levure instantanée Fabao.">
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="js/theme.js"></script>
+        <script src="js/theme.js?v=2"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;500;700&family=Instrument+Serif:ital@1&display=swap">
-        <link rel="stylesheet" href="css/style.css">
+        <!-- ?v=2 : numéro de version. Changer ce numéro après une mise à jour du CSS
+             oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
+        <link rel="stylesheet" href="css/style.css?v=2">
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="js/menu.js" defer></script>
+        <script src="js/menu.js?v=2" defer></script>
     </head>
     <body class="page-vitrine">
         <header id="haut" class="entete">
             <a href="index.html" class="logo">
-                <img src="./image/logo-horizontal.png" alt="FR Thé, import export thé et café vert">
+                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre) -->
+                <img class="logo-sombre" src="./image/logo-fond-sombre.png" alt="FR Thé, import export thé et café vert" width="126" height="48">
+                <img class="logo-clair" src="./image/logo-fond-clair.png" alt="FR Thé, import export thé et café vert" width="126" height="48">
             </a>
             <!-- ===== Menu burger (téléphone) =====
                  La case à cocher cachée retient si le menu est ouvert ;
@@ -111,7 +115,7 @@
                 <div class="scene-texte">
                     <p class="etiquette"><span class="point"></span> Café vert en sac</p>
                     <h2>Café<br>vert.</h2>
-                    <p class="scene-description">Café vert de la marque Vélo, conditionné et emballé par SARL FR Thé à Cheraga.</p>
+                    <p class="scene-description">Café vert de la marque Vélo, conditionné et emballé par SARL FR Thé dans son unité de production de Rouiba.</p>
                 </div>
 
                 <div class="scene-produit">
@@ -177,7 +181,8 @@
         </main>
 
         <footer>
-            <img src="./image/logo-horizontal.png" alt="FR Thé">
+            <img class="logo-sombre" src="./image/logo-fond-sombre.png" alt="FR Thé" width="105" height="40">
+            <img class="logo-clair" src="./image/logo-fond-clair.png" alt="FR Thé" width="105" height="40">
             <p>&copy; 2026 SARL FR Thé import export. Tous droits réservés.</p>
         </footer>
 
