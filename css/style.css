@@ -1593,6 +1593,130 @@ fieldset.champ legend {
   }
 }
 
+/* ===== Parallaxe (effet de profondeur au défilement) =====
+   Principe : chaque élément se décale un peu pendant qu'on fait défiler.
+   - Décalé dans le même sens que le défilement (vers le bas) : il paraît plus lent,
+     donc plus loin.
+   - Décalé dans l'autre sens (vers le haut) : il paraît plus rapide, donc plus proche.
+   L'animation n'avance pas avec le temps mais avec le défilement :
+   - scroll() = la position de défilement de la page ;
+   - view() = le passage d'une section à travers l'écran.
+   On utilise la propriété "translate" (et pas "transform") : elle s'ajoute aux
+   transform déjà utilisés (animation « flotte », centrage du grand mot…)
+   au lieu de les remplacer.
+   Seulement des mouvements verticaux : aucun débordement sur le côté.
+   Les navigateurs qui ne connaissent pas animation-timeline ignorent tout ce bloc :
+   la page reste simplement statique. */
+@supports (animation-timeline: scroll()) {
+  /* Les distances, en un seul endroit (plus petites sur téléphone, plus bas) */
+  :root {
+    --para-mot-fond: 70px;     /* le grand mot descend : il paraît loin */
+    --para-produit: -50px;     /* le produit remonte : il paraît proche */
+    --para-texte: -40px;       /* le texte remonte en s'estompant */
+    --para-paquet: 30px;       /* le paquet passe de +30px à -30px */
+    --para-slogan: 20px;       /* la phrase passe de -20px à +20px (en retard) */
+    --para-compteur: 40px;     /* le compteur passe de -40px à +40px (encore plus en retard) */
+  }
+
+  /* Une seule animation, réutilisée partout :
+     l'élément glisse verticalement de --de à --a */
+  @keyframes para-glisse {
+    from {
+      translate: 0 var(--de, 0px);
+    }
+    to {
+      translate: 0 var(--a, 0px);
+    }
+  }
+
+  /* Comme para-glisse, mais en disparaissant doucement */
+  @keyframes para-estompe {
+    to {
+      opacity: 0;
+      translate: 0 var(--a, 0px);
+    }
+  }
+
+  /* ----- Accueil : la bannière du haut -----
+     scroll(root) = le défilement de la page. L'effet se joue entre
+     le haut de la page (0) et 80 % de la hauteur de l'écran (80vh). */
+  .hero .mot-fond,
+  .hero-visuel,
+  .hero-texte > * {
+    animation-timeline: scroll(root);
+    animation-range: 0 80vh;
+  }
+
+  .hero .mot-fond {
+    --a: var(--para-mot-fond);
+    animation-name: para-glisse;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  .hero-visuel {
+    --a: var(--para-produit);
+    animation-name: para-glisse;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  /* Les enfants du bloc texte (et pas le bloc lui-même, qui a déjà
+     son animation d'apparition « apparait » sur opacity) */
+  .hero-texte > * {
+    --a: var(--para-texte);
+    animation-name: para-estompe;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  /* ----- Page Produits : chaque section .scene -----
+     view-timeline : la section devient une « ligne de temps » nommée --scene,
+     qui avance pendant que la section traverse l'écran (de son entrée en bas
+     à sa sortie en haut). Ses éléments s'animent sur cette ligne de temps. */
+  .scene {
+    view-timeline-name: --scene;
+  }
+
+  /* Le paquet monte légèrement. Il garde son animation « flotte » :
+     on met les deux animations à la suite, chacune avec sa ligne de temps
+     (auto = le temps qui passe, --scene = le défilement). */
+  .paquet {
+    --de: var(--para-paquet);
+    --a: calc(var(--para-paquet) * -1);
+    animation: flotte 6s ease-in-out infinite, para-glisse linear both;
+    animation-timeline: auto, --scene;
+  }
+
+  /* La phrase en italique est un peu en retard sur le reste */
+  .scene-droite {
+    --de: calc(var(--para-slogan) * -1);
+    --a: var(--para-slogan);
+    animation: para-glisse linear both;
+    animation-timeline: --scene;
+  }
+
+  /* Le compteur 01 / 03 est le plus en retard : il semble presque immobile */
+  .compteur {
+    --de: calc(var(--para-compteur) * -1);
+    --a: var(--para-compteur);
+    animation: para-glisse linear both;
+    animation-timeline: --scene;
+  }
+
+  /* Sur téléphone : effets deux fois plus faibles */
+  @media (max-width: 700px) {
+    :root {
+      --para-mot-fond: 35px;
+      --para-produit: -25px;
+      --para-texte: -20px;
+      --para-paquet: 15px;
+      --para-slogan: 10px;
+      --para-compteur: 20px;
+    }
+  }
+}
+
 /* ===== Écran de chargement =====
    Caché par défaut : il n'apparaît que si js/chargement.js ajoute
    la classe "chargement" sur <html> (première page de la visite).
