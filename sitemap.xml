@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plan du site pour Google : la liste des pages à indexer, avec le lien entre version française et arabe -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://fr-the.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/produits.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/produits.html"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/ar/produits.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/produits.html"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/ar/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/ar/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://fr-the.com/ar/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr-the.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr-the.com/confidentialite.html"/>
+  </url>
+</urlset>

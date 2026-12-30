@@ -7,10 +7,16 @@
         <link rel="icon" href="../image/favicon.ico" sizes="any">
         <link rel="icon" href="../image/favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
-        <meta name="description" content="تواصلوا مع SARL FR Thé import export: سؤال، طلبية أو شراكة.">
-        <!-- Adresse officielle de cette page : évite que Google la compte en double
-             (par exemple avec ou sans « www », ou avec l'ancienne adresse du site) -->
+        <!-- ===== Référencement Google =====
+             canonical : l'adresse officielle de cette page (évite que Google voie
+             les copies, comme l'ancienne adresse github.io, comme un contenu en double).
+             hreflang : relie la version française et la version arabe de la même page ;
+             x-default : la version à montrer aux autres langues (le français). -->
         <link rel="canonical" href="https://fr-the.com/ar/contact.html">
+        <link rel="alternate" hreflang="fr" href="https://fr-the.com/contact.html">
+        <link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/contact.html">
+        <link rel="alternate" hreflang="x-default" href="https://fr-the.com/contact.html">
+        <meta name="description" content="تواصلوا مع SARL FR Thé import export: سؤال، طلبية أو شراكة.">
         <!-- ===== Aperçu de lien (Open Graph et Twitter) =====
              Quand on partage l'adresse de cette page sur WhatsApp, Facebook, LinkedIn, X…,
              ces balises donnent le titre, la description et l'image de la petite carte d'aperçu.
@@ -31,33 +37,39 @@
         <meta name="twitter:image" content="https://fr-the.com/image/apercu.jpg">
         <meta name="twitter:image:alt" content="SARL FR Thé : بن أخضر، شاي وخميرة">
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="../js/theme.js?v=9"></script>
+        <script src="../js/theme.js?v=13"></script>
         <!-- Écran de chargement : sans defer, pour décider avant l'affichage s'il apparaît
              (seulement à la première page de la visite) -->
-        <script src="../js/chargement.js?v=9"></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
-        <!-- ?v=9 : numéro de version. Changer ce numéro après une mise à jour du CSS
+        <script src="../js/chargement.js?v=13"></script>
+        <!-- ?v=13 : numéro de version. Changer ce numéro après une mise à jour du CSS
              oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
-        <link rel="stylesheet" href="../css/style.css?v=9">
+        <link rel="stylesheet" href="../css/style.css?v=13">
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="../js/menu.js?v=9" defer></script>
+        <script src="../js/menu.js?v=13" defer></script>
+        <!-- Montre les messages d'erreur du formulaire, dans la langue de la page -->
+        <script src="../js/formulaire.js?v=13" defer></script>
+        <!-- Charge la carte Google Maps au clic -->
+        <script src="../js/carte.js?v=13" defer></script>
     </head>
-    <body>
+    <!-- id="haut" : destination du bouton « retour en haut » -->
+    <body id="haut">
+        <!-- Lien d'évitement : premier élément atteint avec Tab, visible seulement au focus.
+             Il permet de sauter le menu et d'aller directement au contenu. -->
+        <a href="#contenu" class="lien-evitement">انتقل إلى المحتوى</a>
         <!-- ===== ÉCRAN DE CHARGEMENT =====
              Caché par le CSS, sauf si js/chargement.js le montre.
              aria-hidden : purement décoratif, les lecteurs d'écran l'ignorent. -->
         <div class="ecran-chargement" aria-hidden="true">
-            <img class="logo-sombre" src="../image/logo-fond-sombre.png" alt="" width="189" height="72">
-            <img class="logo-clair" src="../image/logo-fond-clair.png" alt="" width="189" height="72">
+            <img class="logo-sombre" src="../image/logo-fond-sombre.webp" alt="" width="189" height="72" loading="lazy" decoding="async">
+            <img class="logo-clair" src="../image/logo-fond-clair.webp" alt="" width="189" height="72" loading="lazy" decoding="async">
             <div class="chargement-barre"><span></span></div>
         </div>
-        <header id="haut" class="entete">
+        <header class="entete">
             <a href="index.html" class="logo">
-                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre) -->
-                <img class="logo-sombre" src="../image/logo-fond-sombre.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر" width="126" height="48">
-                <img class="logo-clair" src="../image/logo-fond-clair.png" alt="FR Thé، استيراد وتصدير الشاي والبن الأخضر" width="126" height="48">
+                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre).
+                     loading="lazy" : le navigateur ne télécharge pas celle qui est cachée -->
+                <img class="logo-sombre" src="../image/logo-fond-sombre.webp" alt="FR Thé – الصفحة الرئيسية" width="126" height="48" loading="lazy" decoding="async">
+                <img class="logo-clair" src="../image/logo-fond-clair.webp" alt="FR Thé – الصفحة الرئيسية" width="126" height="48" loading="lazy" decoding="async">
             </a>
             <!-- ===== Menu burger (téléphone) =====
                  La case à cocher cachée retient si le menu est ouvert ;
@@ -65,7 +77,7 @@
                  Le CSS affiche le menu quand la case est cochée. -->
             <input type="checkbox" id="menu-case" class="menu-case">
             <label for="menu-case" class="menu-bouton">
-                <span class="texte-cache">القائمة</span>
+                <span class="texte-cache">فتح القائمة</span>
                 <!-- Icône ☰ (3 traits) : affichée quand le menu est fermé -->
                 <svg class="icone-burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 <!-- Icône ✕ : affichée quand le menu est ouvert -->
@@ -74,33 +86,34 @@
 
             <!-- Tout ce qui est dans .menu passe dans le menu plein écran sur téléphone -->
             <div class="menu">
-                <nav>
+                <nav aria-label="القائمة الرئيسية">
                     <ul>
                         <li><a href="index.html">الرئيسية</a></li>
                         <li><a href="index.html#apropos">من نحن</a></li>
                         <li><a href="index.html#savoir-faire">خبرتنا</a></li>
                         <li><a href="produits.html">المنتجات</a></li>
-                        <li><a href="contact.html" class="actif">اتصل بنا</a></li>
+                        <li><a href="contact.html" class="actif" aria-current="page">اتصل بنا</a></li>
                     </ul>
                 </nav>
                 <!-- Outils : choix de la langue et mode clair/sombre -->
                 <div class="entete-outils">
                     <!-- Sélecteur de langue : mène à la même page dans l'autre langue -->
                     <div class="langues">
-                        <a href="../contact.html" lang="fr" hreflang="fr" aria-label="Français">FR</a>
+                        <a href="../contact.html" lang="fr" hreflang="fr" aria-label="FR – Français">FR</a>
                         <span aria-hidden="true">|</span>
-                        <a href="contact.html" lang="ar" aria-current="page" aria-label="العربية">ع</a>
+                        <a href="contact.html" lang="ar" aria-current="page" aria-label="ع – العربية">ع</a>
                     </div>
                     <button type="button" class="theme-bouton" aria-label="التبديل بين الوضع الفاتح والداكن">
                         <svg class="icone-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
                         <svg class="icone-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
                     </button>
                 </div>
-                <a href="contact.html" class="bouton bouton-contour">تواصلوا معنا <span>↖</span></a>
+                <a href="contact.html" class="bouton bouton-contour">تواصلوا معنا <span aria-hidden="true">↖</span></a>
             </div>
         </header>
 
-        <main>
+        <!-- tabindex="-1" : le lien d'évitement peut y placer le focus -->
+        <main id="contenu" tabindex="-1">
             <section class="section contact-page">
                 <!-- Colonne de droite (en arabe) : texte et coordonnées -->
                 <div class="contact-infos">
@@ -136,16 +149,22 @@
                     <input type="hidden" name="_template" value="table">
                     <input type="hidden" name="_next" value="https://fr-the.com/ar/merci.html">
                     <!-- Piège anti-spam : invisible pour les humains, les robots le remplissent -->
-                    <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off">
+                    <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+                    <!-- Annoncé avant les champs, pour être lu avant de commencer -->
+                    <p class="mention champ-large">الحقول التي تحمل علامة (*) إلزامية.</p>
+
+                    <!-- Messages d'erreur : cachés (hidden), js/formulaire.js les montre si besoin -->
                     <div class="champ">
                         <label for="nom">الاسم واللقب *</label>
                         <input type="text" id="nom" name="Nom" autocomplete="name" required>
+                        <p id="erreur-nom" class="erreur" hidden>خطأ: يرجى إدخال الاسم واللقب.</p>
                     </div>
 
                     <div class="champ">
                         <label for="email">البريد الإلكتروني *</label>
                         <input type="email" id="email" name="email" autocomplete="email" placeholder="vous@exemple.com" required>
+                        <p id="erreur-email" class="erreur" hidden>خطأ: يرجى إدخال بريد إلكتروني كامل، مثل <bdi>vous@exemple.com</bdi>.</p>
                     </div>
 
                     <div class="champ">
@@ -168,6 +187,7 @@
                             <option value="Partenariat">شراكة</option>
                             <option value="Autre question">سؤال آخر</option>
                         </select>
+                        <p id="erreur-sujet" class="erreur" hidden>خطأ: يرجى اختيار موضوع من القائمة.</p>
                     </div>
 
                     <fieldset class="champ champ-large">
@@ -184,16 +204,20 @@
                     <div class="champ champ-large">
                         <label for="message">رسالتكم *</label>
                         <textarea id="message" name="Message" rows="6" required></textarea>
+                        <p id="erreur-message" class="erreur" hidden>خطأ: يرجى كتابة رسالتكم.</p>
                     </div>
 
-                    <label class="case champ-large">
-                        <input type="checkbox" name="Accord" value="Oui" required>
-                        أوافق على استخدام معلوماتي للرد على طلبي. *
-                    </label>
+                    <div class="champ champ-large">
+                        <label class="case">
+                            <!-- Le lien s'ouvre dans un nouvel onglet pour ne pas perdre le formulaire déjà rempli -->
+                            <input type="checkbox" id="accord" name="Accord" value="Oui" required>
+                            <span>أوافق على استخدام معلوماتي للرد على طلبي (انظروا <a href="confidentialite.html" target="_blank">سياسة الخصوصية<span class="texte-cache"> (تُفتح في علامة تبويب جديدة)</span></a>). *</span>
+                        </label>
+                        <p id="erreur-accord" class="erreur" hidden>خطأ: يرجى تحديد هذه الخانة لإرسال الرسالة.</p>
+                    </div>
 
                     <div class="champ-large formulaire-bas">
-                        <p class="mention">* حقول إلزامية</p>
-                        <button type="submit" class="bouton bouton-plein">إرسال الرسالة <span>↖</span></button>
+                        <button type="submit" class="bouton bouton-plein">إرسال الرسالة <span aria-hidden="true">↖</span></button>
                     </div>
                 </form>
             </section>
@@ -222,30 +246,44 @@
                         <!-- target="_blank" : nouvel onglet ; rel="noopener" : ce nouvel onglet
                              ne peut pas agir sur notre page (sécurité) -->
                         <div class="trouver-boutons">
-                            <a class="bouton bouton-plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger" target="_blank" rel="noopener">الاتجاهات <span>↖</span><span class="texte-cache"> (يُفتح في علامة تبويب جديدة)</span></a>
+                            <a class="bouton bouton-plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger" target="_blank" rel="noopener">الاتجاهات <span aria-hidden="true">↖</span><span class="texte-cache"> إلى مقرنا بالشراقة (يُفتح في علامة تبويب جديدة)</span></a>
                             <a class="bouton bouton-contour" href="https://www.google.com/maps/search/?api=1&amp;query=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger" target="_blank" rel="noopener">الفتح في خرائط Google<span class="texte-cache"> (يُفتح في علامة تبويب جديدة)</span></a>
                         </div>
                     </div>
 
                     <!-- La carte (sur téléphone, elle passe au-dessus des infos).
                          Dans les adresses, les espaces deviennent « + » et les accents sont codés (é = %C3%A9).
-                         loading="lazy" : la carte ne se charge que quand on arrive près d'elle. -->
+                         Google Maps n'est chargé qu'au clic : moins de données, et aucun traceur
+                         de Google avant. Le contenu de <template> est ignoré par le navigateur
+                         tant que js/carte.js ne le copie pas dans la page. -->
                     <div class="trouver-carte">
-                        <iframe src="https://www.google.com/maps?q=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger&amp;hl=ar&amp;output=embed"
-                                loading="lazy"
-                                title="خريطة الوصول إلى مقر SARL FR Thé بالشراقة"
-                                allowfullscreen></iframe>
+                        <button type="button" class="carte-bouton">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                            <strong>عرض الخريطة</strong>
+                            <span>يتم تحميل خرائط Google، وقد تستخدم ملفات تعريف الارتباط.</span>
+                        </button>
+                        <template>
+                            <iframe src="https://www.google.com/maps?q=Notaire+Ma%C3%AEtre+Benfettoum+Ch%C3%A9raga+Alger&amp;hl=ar&amp;output=embed"
+                                    title="خريطة الوصول إلى مقر SARL FR Thé بالشراقة"
+                                    allowfullscreen></iframe>
+                        </template>
                     </div>
                 </div>
             </section>
         </main>
 
         <footer>
-            <img class="logo-sombre" src="../image/logo-fond-sombre.png" alt="FR Thé" width="105" height="40">
-            <img class="logo-clair" src="../image/logo-fond-clair.png" alt="FR Thé" width="105" height="40">
+            <!-- alt vide : logo décoratif, le nom de l'entreprise est écrit juste à côté -->
+            <img class="logo-sombre" src="../image/logo-fond-sombre.webp" alt="" width="105" height="40" loading="lazy" decoding="async">
+            <img class="logo-clair" src="../image/logo-fond-clair.webp" alt="" width="105" height="40" loading="lazy" decoding="async">
+            <!-- Informations légales -->
+            <ul class="footer-liens">
+                <li><a href="mentions-legales.html">الإشعارات القانونية</a></li>
+                <li><a href="confidentialite.html">سياسة الخصوصية</a></li>
+            </ul>
             <p>&copy; 2026 <bdi>SARL FR Thé import export</bdi>. جميع الحقوق محفوظة.</p>
+            <!-- Bouton retour en haut -->
+            <a href="#haut" class="retour-haut" aria-label="العودة إلى أعلى الصفحة">↑</a>
         </footer>
-
-        <a href="#haut" class="retour-haut" aria-label="العودة إلى أعلى الصفحة">↑</a>
     </body>
 </html>

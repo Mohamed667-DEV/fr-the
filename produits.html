@@ -7,10 +7,16 @@
         <link rel="icon" href="image/favicon.ico" sizes="any">
         <link rel="icon" href="image/favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
-        <meta name="description" content="Les produits de SARL FR Thé : thé vert de Chine Timimoune Rahma, café vert Vélo, levure instantanée Fabao.">
-        <!-- Adresse officielle de cette page : évite que Google la compte en double
-             (par exemple avec ou sans « www », ou avec l'ancienne adresse du site) -->
+        <!-- ===== Référencement Google =====
+             canonical : l'adresse officielle de cette page (évite que Google voie
+             les copies, comme l'ancienne adresse github.io, comme un contenu en double).
+             hreflang : relie la version française et la version arabe de la même page ;
+             x-default : la version à montrer aux autres langues (le français). -->
         <link rel="canonical" href="https://fr-the.com/produits.html">
+        <link rel="alternate" hreflang="fr" href="https://fr-the.com/produits.html">
+        <link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/produits.html">
+        <link rel="alternate" hreflang="x-default" href="https://fr-the.com/produits.html">
+        <meta name="description" content="Les produits de SARL FR Thé : thé vert de Chine Timimoune Rahma, café vert Vélo, levure instantanée Fabao.">
         <!-- ===== Aperçu de lien (Open Graph et Twitter) =====
              Quand on partage l'adresse de cette page sur WhatsApp, Facebook, LinkedIn, X…,
              ces balises donnent le titre, la description et l'image de la petite carte d'aperçu.
@@ -31,33 +37,35 @@
         <meta name="twitter:image" content="https://fr-the.com/image/apercu.jpg">
         <meta name="twitter:image:alt" content="SARL FR Thé : café vert, thé et levure">
         <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
-        <script src="js/theme.js?v=9"></script>
+        <script src="js/theme.js?v=13"></script>
         <!-- Écran de chargement : sans defer, pour décider avant l'affichage s'il apparaît
              (seulement à la première page de la visite) -->
-        <script src="js/chargement.js?v=9"></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;500;700&family=Instrument+Serif:ital@1&display=swap">
-        <!-- ?v=9 : numéro de version. Changer ce numéro après une mise à jour du CSS
+        <script src="js/chargement.js?v=13"></script>
+        <!-- ?v=13 : numéro de version. Changer ce numéro après une mise à jour du CSS
              oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
-        <link rel="stylesheet" href="css/style.css?v=9">
+        <link rel="stylesheet" href="css/style.css?v=13">
         <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
-        <script src="js/menu.js?v=9" defer></script>
+        <script src="js/menu.js?v=13" defer></script>
     </head>
-    <body class="page-vitrine">
+    <!-- id="haut" : destination du bouton « retour en haut » -->
+    <body id="haut" class="page-vitrine">
+        <!-- Lien d'évitement : premier élément atteint avec Tab, visible seulement au focus.
+             Il permet de sauter le menu et d'aller directement au contenu. -->
+        <a href="#contenu" class="lien-evitement">Aller au contenu</a>
         <!-- ===== ÉCRAN DE CHARGEMENT =====
              Caché par le CSS, sauf si js/chargement.js le montre.
              aria-hidden : purement décoratif, les lecteurs d'écran l'ignorent. -->
         <div class="ecran-chargement" aria-hidden="true">
-            <img class="logo-sombre" src="./image/logo-fond-sombre.png" alt="" width="189" height="72">
-            <img class="logo-clair" src="./image/logo-fond-clair.png" alt="" width="189" height="72">
+            <img class="logo-sombre" src="./image/logo-fond-sombre.webp" alt="" width="189" height="72" loading="lazy" decoding="async">
+            <img class="logo-clair" src="./image/logo-fond-clair.webp" alt="" width="189" height="72" loading="lazy" decoding="async">
             <div class="chargement-barre"><span></span></div>
         </div>
-        <header id="haut" class="entete">
+        <header class="entete">
             <a href="index.html" class="logo">
-                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre) -->
-                <img class="logo-sombre" src="./image/logo-fond-sombre.png" alt="FR Thé, import export thé et café vert" width="126" height="48">
-                <img class="logo-clair" src="./image/logo-fond-clair.png" alt="FR Thé, import export thé et café vert" width="126" height="48">
+                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre).
+                     loading="lazy" : le navigateur ne télécharge pas celle qui est cachée -->
+                <img class="logo-sombre" src="./image/logo-fond-sombre.webp" alt="FR Thé – Accueil" width="126" height="48" loading="lazy" decoding="async">
+                <img class="logo-clair" src="./image/logo-fond-clair.webp" alt="FR Thé – Accueil" width="126" height="48" loading="lazy" decoding="async">
             </a>
             <!-- ===== Menu burger (téléphone) =====
                  La case à cocher cachée retient si le menu est ouvert ;
@@ -65,7 +73,7 @@
                  Le CSS affiche le menu quand la case est cochée. -->
             <input type="checkbox" id="menu-case" class="menu-case">
             <label for="menu-case" class="menu-bouton">
-                <span class="texte-cache">Menu</span>
+                <span class="texte-cache">Ouvrir le menu</span>
                 <!-- Icône ☰ (3 traits) : affichée quand le menu est fermé -->
                 <svg class="icone-burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 <!-- Icône ✕ : affichée quand le menu est ouvert -->
@@ -74,12 +82,12 @@
 
             <!-- Tout ce qui est dans .menu passe dans le menu plein écran sur téléphone -->
             <div class="menu">
-                <nav>
+                <nav aria-label="Menu principal">
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="index.html#apropos">À propos</a></li>
                         <li><a href="index.html#savoir-faire">Savoir-faire</a></li>
-                        <li><a href="produits.html" class="actif">Produits</a></li>
+                        <li><a href="produits.html" class="actif" aria-current="page">Produits</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </nav>
@@ -87,9 +95,9 @@
                 <div class="entete-outils">
                     <!-- Sélecteur de langue : mène à la même page dans l'autre langue -->
                     <div class="langues">
-                        <a href="produits.html" lang="fr" aria-current="page" aria-label="Français">FR</a>
+                        <a href="produits.html" lang="fr" aria-current="page" aria-label="FR – Français">FR</a>
                         <span aria-hidden="true">|</span>
-                        <a href="ar/produits.html" lang="ar" hreflang="ar" aria-label="العربية">ع</a>
+                        <a href="ar/produits.html" lang="ar" hreflang="ar" aria-label="ع – العربية">ع</a>
                     </div>
                     <!-- Bouton mode clair / sombre : le soleil s'affiche en mode sombre, la lune en mode clair -->
                     <button type="button" class="theme-bouton" aria-label="Changer de mode clair ou sombre">
@@ -97,11 +105,12 @@
                         <svg class="icone-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
                     </button>
                 </div>
-                <a href="contact.html" class="bouton bouton-contour">Nous contacter <span>↗</span></a>
+                <a href="contact.html" class="bouton bouton-contour">Nous contacter <span aria-hidden="true">↗</span></a>
             </div>
         </header>
 
-        <main>
+        <!-- tabindex="-1" : le lien d'évitement peut y placer le focus -->
+        <main id="contenu" tabindex="-1">
             <!-- ===== PRODUIT 01 : THÉ VERT ===== -->
             <section id="the-vert" class="scene">
                 <!-- Compteur vertical à gauche -->
@@ -120,7 +129,8 @@
 
                 <div class="scene-produit">
                     <div class="paquet">
-                        <img src="./image/produit-the-vert.png" alt="Sachet de thé vert de Chine Timimoune Rahma">
+                        <!-- Image du haut de la page : chargée en priorité, donc sans loading="lazy" -->
+                        <img src="./image/produit-the-vert.webp" alt="Sachet de thé vert de Chine Timimoune Rahma" width="627" height="808" fetchpriority="high" decoding="async">
                     </div>
                     <div class="ombre"></div>
                 </div>
@@ -131,7 +141,7 @@
                 </div>
 
                 <div class="scene-bas">
-                    <a href="#cafe-vert" class="lien-fleche"><span>↓</span> Produit suivant</a>
+                    <a href="#cafe-vert" class="lien-fleche"><span aria-hidden="true">↓</span> Produit suivant<span class="texte-cache"> : le café vert</span></a>
                     <p class="scene-repere">01 <span></span> Le thé</p>
                 </div>
             </section>
@@ -153,7 +163,7 @@
 
                 <div class="scene-produit">
                     <div class="paquet">
-                        <img src="./image/produit-cafe-vert.png" alt="Sac de café vert de la marque Vélo">
+                        <img src="./image/produit-cafe-vert.webp" alt="Sac de café vert de la marque Vélo" width="606" height="943" loading="lazy" decoding="async">
                     </div>
                     <div class="ombre"></div>
                 </div>
@@ -164,7 +174,7 @@
                 </div>
 
                 <div class="scene-bas">
-                    <a href="#levure" class="lien-fleche"><span>↓</span> Produit suivant</a>
+                    <a href="#levure" class="lien-fleche"><span aria-hidden="true">↓</span> Produit suivant<span class="texte-cache"> : la levure</span></a>
                     <p class="scene-repere">02 <span></span> Le café</p>
                 </div>
             </section>
@@ -186,7 +196,7 @@
 
                 <div class="scene-produit">
                     <div class="paquet">
-                        <img src="./image/produit-levure.png" alt="Paquet de levure instantanée Fabao">
+                        <img src="./image/produit-levure.webp" alt="Paquet de levure instantanée Fabao" width="424" height="781" loading="lazy" decoding="async">
                     </div>
                     <div class="ombre"></div>
                 </div>
@@ -197,7 +207,7 @@
                 </div>
 
                 <div class="scene-bas">
-                    <a href="#contact-produits" class="lien-fleche"><span>↓</span> Commander</a>
+                    <a href="#contact-produits" class="lien-fleche"><span aria-hidden="true">↓</span> Commander<span class="texte-cache"> nos produits</span></a>
                     <p class="scene-repere">03 <span></span> La levure</p>
                 </div>
             </section>
@@ -208,17 +218,23 @@
                         <p class="etiquette"><span class="point"></span> Une question ?</p>
                         <h2>Contactez-nous pour vos commandes.</h2>
                     </div>
-                    <a href="contact.html" class="bouton bouton-plein">Nous contacter <span>↗</span></a>
+                    <a href="contact.html" class="bouton bouton-plein">Nous contacter <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
         </main>
 
         <footer>
-            <img class="logo-sombre" src="./image/logo-fond-sombre.png" alt="FR Thé" width="105" height="40">
-            <img class="logo-clair" src="./image/logo-fond-clair.png" alt="FR Thé" width="105" height="40">
+            <!-- alt vide : logo décoratif, le nom de l'entreprise est écrit juste à côté -->
+            <img class="logo-sombre" src="./image/logo-fond-sombre.webp" alt="" width="105" height="40" loading="lazy" decoding="async">
+            <img class="logo-clair" src="./image/logo-fond-clair.webp" alt="" width="105" height="40" loading="lazy" decoding="async">
+            <!-- Informations légales -->
+            <ul class="footer-liens">
+                <li><a href="mentions-legales.html">Mentions légales</a></li>
+                <li><a href="confidentialite.html">Confidentialité</a></li>
+            </ul>
             <p>&copy; 2026 SARL FR Thé import export. Tous droits réservés.</p>
+            <!-- Bouton retour en haut -->
+            <a href="#haut" class="retour-haut" aria-label="Revenir en haut de la page">↑</a>
         </footer>
-
-        <a href="#haut" class="retour-haut" aria-label="Revenir en haut de la page">↑</a>
     </body>
 </html>

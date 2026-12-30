@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Politique de confidentialité – FR Thé</title>
+        <link rel="icon" href="image/favicon.ico" sizes="any">
+        <link rel="icon" href="image/favicon.png" type="image/png">
+        <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
+        <!-- Adresse officielle de cette page : évite que Google la compte en double
+             (par exemple avec ou sans « www », ou avec l'ancienne adresse du site) -->
+        <link rel="canonical" href="https://fr-the.com/confidentialite.html">
+        <!-- hreflang : relie la version française et la version arabe de la même page -->
+        <link rel="alternate" hreflang="fr" href="https://fr-the.com/confidentialite.html">
+        <link rel="alternate" hreflang="ar" href="https://fr-the.com/ar/confidentialite.html">
+        <link rel="alternate" hreflang="x-default" href="https://fr-the.com/confidentialite.html">
+        <meta name="description" content="Quelles données le site de SARL FR Thé collecte, pourquoi, qui les reçoit et comment demander leur suppression.">
+        <!-- ===== Aperçu de lien (Open Graph et Twitter) =====
+             Quand on partage l'adresse de cette page sur WhatsApp, Facebook, LinkedIn, X…,
+             ces balises donnent le titre, la description et l'image de la petite carte d'aperçu.
+             Les adresses doivent être complètes (https://…) : le réseau social lit la page
+             depuis ses propres serveurs, un chemin comme « image/apercu.jpg » ne lui suffit pas. -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="FR Thé">
+        <meta property="og:locale" content="fr_FR">
+        <meta property="og:url" content="https://fr-the.com/confidentialite.html">
+        <meta property="og:title" content="Politique de confidentialité – FR Thé">
+        <meta property="og:description" content="Quelles données le site de SARL FR Thé collecte, pourquoi, qui les reçoit et comment demander leur suppression.">
+        <meta property="og:image" content="https://fr-the.com/image/apercu.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="SARL FR Thé : café vert, thé et levure">
+        <!-- X (Twitter) : grande image ; le titre et la description viennent des balises og: ci-dessus -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="https://fr-the.com/image/apercu.jpg">
+        <meta name="twitter:image:alt" content="SARL FR Thé : café vert, thé et levure">
+        <!-- Mode clair/sombre : chargé avant le CSS, sans defer, pour éviter le flash au chargement -->
+        <script src="js/theme.js?v=13"></script>
+        <!-- Écran de chargement : sans defer, pour décider avant l'affichage s'il apparaît
+             (seulement à la première page de la visite) -->
+        <script src="js/chargement.js?v=13"></script>
+        <!-- ?v=13 : numéro de version. Changer ce numéro après une mise à jour du CSS
+             oblige les navigateurs à retélécharger le fichier au lieu d'utiliser leur ancienne copie. -->
+        <link rel="stylesheet" href="css/style.css?v=13">
+        <!-- Referme le menu burger après un clic sur un lien (ou avec la touche Échap) -->
+        <script src="js/menu.js?v=13" defer></script>
+    </head>
+    <!-- id="haut" : destination du bouton « retour en haut » -->
+    <body id="haut">
+        <!-- Lien d'évitement : premier élément atteint avec Tab, visible seulement au focus.
+             Il permet de sauter le menu et d'aller directement au contenu. -->
+        <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+        <!-- ===== ÉCRAN DE CHARGEMENT =====
+             Caché par le CSS, sauf si js/chargement.js le montre.
+             aria-hidden : purement décoratif, les lecteurs d'écran l'ignorent. -->
+        <div class="ecran-chargement" aria-hidden="true">
+            <img class="logo-sombre" src="./image/logo-fond-sombre.webp" alt="" width="189" height="72" loading="lazy" decoding="async">
+            <img class="logo-clair" src="./image/logo-fond-clair.webp" alt="" width="189" height="72" loading="lazy" decoding="async">
+            <div class="chargement-barre"><span></span></div>
+        </div>
+        <header class="entete">
+            <a href="index.html" class="logo">
+                <!-- Deux versions du logo : le CSS montre celle qui va avec le mode (clair ou sombre).
+                     loading="lazy" : le navigateur ne télécharge pas celle qui est cachée -->
+                <img class="logo-sombre" src="./image/logo-fond-sombre.webp" alt="FR Thé – Accueil" width="126" height="48" loading="lazy" decoding="async">
+                <img class="logo-clair" src="./image/logo-fond-clair.webp" alt="FR Thé – Accueil" width="126" height="48" loading="lazy" decoding="async">
+            </a>
+            <!-- ===== Menu burger (téléphone) =====
+                 La case à cocher cachée retient si le menu est ouvert ;
+                 cliquer sur le label (l'icône ☰) la coche ou la décoche.
+                 Le CSS affiche le menu quand la case est cochée. -->
+            <input type="checkbox" id="menu-case" class="menu-case">
+            <label for="menu-case" class="menu-bouton">
+                <span class="texte-cache">Ouvrir le menu</span>
+                <!-- Icône ☰ (3 traits) : affichée quand le menu est fermé -->
+                <svg class="icone-burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <!-- Icône ✕ : affichée quand le menu est ouvert -->
+                <svg class="icone-croix" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </label>
+
+            <!-- Tout ce qui est dans .menu passe dans le menu plein écran sur téléphone -->
+            <div class="menu">
+                <nav aria-label="Menu principal">
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="index.html#apropos">À propos</a></li>
+                        <li><a href="index.html#savoir-faire">Savoir-faire</a></li>
+                        <li><a href="produits.html">Produits</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <!-- Outils : choix de la langue et mode clair/sombre -->
+                <div class="entete-outils">
+                    <!-- Sélecteur de langue : mène à la même page dans l'autre langue -->
+                    <div class="langues">
+                        <a href="confidentialite.html" lang="fr" aria-current="page" aria-label="FR – Français">FR</a>
+                        <span aria-hidden="true">|</span>
+                        <a href="ar/confidentialite.html" lang="ar" hreflang="ar" aria-label="ع – العربية">ع</a>
+                    </div>
+                    <!-- Bouton mode clair / sombre : le soleil s'affiche en mode sombre, la lune en mode clair -->
+                    <button type="button" class="theme-bouton" aria-label="Changer de mode clair ou sombre">
+                        <svg class="icone-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        <svg class="icone-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                    </button>
+                </div>
+                <a href="contact.html" class="bouton bouton-contour">Nous contacter <span aria-hidden="true">↗</span></a>
+            </div>
+        </header>
+
+        <!-- tabindex="-1" : le lien d'évitement peut y placer le focus -->
+        <main id="contenu" tabindex="-1">
+            <!-- Les informations encore inconnues sont marquées [À COMPLÉTER] -->
+            <article class="section page-legale">
+                <p class="etiquette"><span class="point"></span> Vos données</p>
+                <h1>Politique de confidentialité</h1>
+
+                <h2>En bref</h2>
+                <ul>
+                    <li>Le site collecte seulement ce que vous écrivez dans le formulaire de contact.</li>
+                    <li>Ces données servent uniquement à vous répondre.</li>
+                    <li>Le site n'utilise ni publicité, ni mesure d'audience, ni cookie de suivi.</li>
+                </ul>
+
+                <h2>Qui est responsable de vos données&nbsp;?</h2>
+                <p>SARL FR Thé Import-Export, Cité Kaouche, lot 17, Chéraga, Alger, Algérie. Email&nbsp;: <a href="mailto:sarlfrthes@gmail.com" dir="ltr">sarlfrthes@gmail.com</a>.</p>
+
+                <h2>Les données du formulaire</h2>
+                <p>Le <a href="contact.html">formulaire de contact</a> demande&nbsp;:</p>
+                <ul>
+                    <li>obligatoire&nbsp;: votre nom et prénom, votre email, le sujet et votre message&nbsp;;</li>
+                    <li>facultatif&nbsp;: votre téléphone, votre entreprise et les produits concernés.</li>
+                </ul>
+                <p>Elles servent à lire votre demande et à y répondre. Elles sont utilisées avec votre accord, donné en cochant la case du formulaire.</p>
+
+                <h2>Qui reçoit vos données&nbsp;?</h2>
+                <ul>
+                    <li><strong>FormSubmit</strong> (formsubmit.co)&nbsp;: ce service reçoit le formulaire et le transforme en email.</li>
+                    <li><strong>La boîte mail de l'entreprise</strong>, sarlfrthes@gmail.com, hébergée par Google (Gmail).</li>
+                </ul>
+
+                <h2>Combien de temps sont-elles gardées&nbsp;?</h2>
+                <ul>
+                    <li>Dans la boîte mail de l'entreprise&nbsp;: <mark class="a-completer" lang="fr" dir="ltr">[À COMPLÉTER]</mark></li>
+                    <li>Chez FormSubmit&nbsp;: <mark class="a-completer" lang="fr" dir="ltr">[À COMPLÉTER]</mark></li>
+                </ul>
+
+                <h2>Vos droits</h2>
+                <p>Vous pouvez demander à voir vos données, à les corriger ou à les supprimer, et retirer votre accord à tout moment. Écrivez à <a href="mailto:sarlfrthes@gmail.com" dir="ltr">sarlfrthes@gmail.com</a> depuis l'adresse email utilisée dans le formulaire.</p>
+                <p>En Algérie, la protection des données personnelles est encadrée par la loi n°&nbsp;18-07 du 10 juin 2018.</p>
+
+                <h2>Cookies et informations gardées par votre navigateur</h2>
+                <p>Le code du site ne crée aucun cookie. Il garde deux réglages dans votre navigateur, qui ne sont jamais envoyés&nbsp;:</p>
+                <ul>
+                    <li>votre choix de mode clair ou sombre, si vous utilisez le bouton, jusqu'à ce que vous l'effaciez&nbsp;;</li>
+                    <li>le fait que l'écran de chargement a déjà été montré, jusqu'à la fermeture de l'onglet.</li>
+                </ul>
+
+                <h2>Cloudflare</h2>
+                <p>Toutes les pages passent par Cloudflare, qui protège le site contre les robots et les attaques. Pour cela, Cloudflare traite des données techniques, comme votre adresse IP, et peut déposer un cookie de sécurité nommé <code>cf_clearance</code>, gardé jusqu'à un an. Ce cookie ne sert pas à la publicité.</p>
+                <p>En savoir plus&nbsp;: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">politique de confidentialité de Cloudflare<span class="texte-cache"> (s'ouvre dans un nouvel onglet)</span></a>.</p>
+
+                <h2>Google Maps</h2>
+                <p>La carte de la page Contact n'est pas chargée automatiquement. Si vous cliquez sur «&nbsp;Afficher la carte&nbsp;», votre navigateur se connecte à Google, qui reçoit alors votre adresse IP et peut déposer des cookies. Sans ce clic, rien n'est envoyé à Google Maps.</p>
+                <p>En savoir plus&nbsp;: <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">règles de confidentialité de Google<span class="texte-cache"> (s'ouvre dans un nouvel onglet)</span></a>.</p>
+            </article>
+        </main>
+
+        <footer>
+            <!-- alt vide : logo décoratif, le nom de l'entreprise est écrit juste à côté -->
+            <img class="logo-sombre" src="./image/logo-fond-sombre.webp" alt="" width="105" height="40" loading="lazy" decoding="async">
+            <img class="logo-clair" src="./image/logo-fond-clair.webp" alt="" width="105" height="40" loading="lazy" decoding="async">
+            <!-- Informations légales -->
+            <ul class="footer-liens">
+                <li><a href="mentions-legales.html">Mentions légales</a></li>
+                <li><a href="confidentialite.html" aria-current="page">Confidentialité</a></li>
+            </ul>
+            <p>&copy; 2026 SARL FR Thé import export. Tous droits réservés.</p>
+            <!-- Bouton retour en haut -->
+            <a href="#haut" class="retour-haut" aria-label="Revenir en haut de la page">↑</a>
+        </footer>
+    </body>
+</html>
