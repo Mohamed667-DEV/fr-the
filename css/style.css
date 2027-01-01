@@ -1814,16 +1814,6 @@ fieldset.champ legend {
   margin: 0;
 }
 
-/* Une information qui manque encore : bien visible, pour ne pas l'oublier */
-.a-completer {
-  padding: 0 8px;
-  border: 1px dashed var(--accent);
-  border-radius: 6px;
-  background: none;
-  color: var(--accent);
-  font-weight: 600;
-}
-
 /* =====================================================
    5. MODE CLAIR
    ===================================================== */

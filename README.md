@@ -114,7 +114,7 @@ Limite connue : les animations s'arrêtent avec le réglage du système, mais il
 - Mentions légales et politique de confidentialité, dans les deux langues.
 - Case d'accord obligatoire dans le formulaire, avec un lien vers la politique de confidentialité.
 - Aucun cookie de suivi ; Cloudflare peut déposer un cookie de sécurité, expliqué sur le site.
-- Les informations encore inconnues sont marquées [À COMPLÉTER].
+- Les informations non publiées sont indiquées « Information communiquée sur demande ».
 
 ### Référencement
 
