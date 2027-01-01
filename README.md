@@ -6,7 +6,7 @@ Projet réalisé par **Mohamed Ferdjani**, étudiant en 1re année à la CODA.
 
 - **Site :** <https://fr-the.com>
 - **Dépôt :** <https://github.com/Mohamed667-DEV/fr-the>
-- **Vidéo :** [LIEN À AJOUTER]
+- **Vidéo :** [Voir la vidéo de présentation](https://drive.google.com/file/d/1peEIhzcSsMi-K85iNudupMQWfy4EyV9e/view?usp=sharing)
 
 ![Aperçu du site : le logo FR Thé et les trois produits, café vert, thé et levure](image/apercu.jpg)
 
@@ -752,5 +752,54 @@ Crée un fichier README.md à la racine du projet, en français et bien présent
 
 ### Avec Claude.ai
 
-<!-- PROMPTS-CLAUDE-AI : remplacer la ligne ci-dessous par le contenu de prompts-claude-ai.md -->
-*[À COMPLÉTER]*
+Conversation de travail avec Claude sur claude.ai, en parallèle de Claude Code. Les prompts sont résumés dans l'ordre chronologique, avec le résultat obtenu.
+
+#### 1. Présentation et mise en ligne
+| Prompt | Résultat |
+|---|---|
+| « Refais mes slides de présentation du site FR Thé, bien structurées avec de bonnes couleurs, mets le code HTML et CSS dedans, présentation de 3 min » | Diaporama aux couleurs du logo, avec le code et un texte à dire |
+| « Je veux mettre mon site en ligne avec Git, donne-moi les commandes et les étapes » | Mise en ligne sur GitHub Pages (git init, commit, push, activation de Pages) |
+| « Enlève le code des slides, après les slides on va sur GitHub pour montrer le code » | Slides allégées, démonstration en direct |
+
+#### 2. Compréhension du code
+| Prompt | Résultat |
+|---|---|
+| « Explique-moi le code CSS pour répondre aux questions de la prof » | Explication du CSS bloc par bloc, avec des questions-réponses |
+| « Explique-moi le `<head>` », « `display: flex` ça veut dire quoi », « cette ligne `<link>` », « `&copy;` », « la partie produits » | Explications ligne par ligne |
+| « Comment créer un bouton pour revenir en haut » | Bouton avec ancre `#haut`, `position: fixed` et `scroll-behavior: smooth` |
+
+#### 3. Nouveau design
+| Prompt | Résultat |
+|---|---|
+| « Prends l'inspiration de ce site (Solara Halo, Awwwards) et booste le site au maximum, reste sur les trois couleurs du logo » | Refonte complète : thème sombre, grands titres, bandeau défilant, cartes, contact |
+| « Mets Timimoune Rahma » / « Est-ce qu'on peut faire mieux » / « Mets les produits à droite et enlève le nom » | Sélecteur de produits 01 / 02 / 03 en CSS (boutons radio cachés) |
+| « Est-ce qu'on peut représenter les produits comme ça (Morpho Water) » | Page Produits en vitrine plein écran, avec compteur et phrases en italique |
+| « Il y a un trait blanc au milieu de la photo, enlève-le » | Recadrage CSS de la photo (`object-fit`, `aspect-ratio`) |
+| « Voici les nouvelles photos » | Photos détourées en PNG transparent, ombre avec `drop-shadow` |
+
+#### 4. Nouvelles pages et fonctionnalités
+| Prompt | Résultat |
+|---|---|
+| « Je veux ajouter une page de formulaire où l'utilisateur peut nous contacter » | Page contact.html avec formulaire (FormSubmit) et page merci.html |
+| « Ajoute le favicon » | Favicon découpé dans le logo (.ico, .png, apple-touch-icon) |
+| « Ajoute une version arabe, un mode sombre et clair, des animations et notre savoir-faire : dis-moi quoi dire à Claude Code » | Prompts pour Claude Code (voir la section Claude Code) |
+| « Carte d'origine (Chine) et Google Maps vers le bureau de Chéraga » | Prompts pour la carte des origines et le plan d'accès |
+| « Je veux l'aperçu du lien et un écran de chargement » | Image d'aperçu 1200 × 630 et prompts Open Graph / écran de chargement |
+
+#### 5. Corrections du contenu
+| Prompt | Résultat |
+|---|---|
+| « Le café Vélo est emballé à Rouiba, pas à Chéraga (seulement Vélo) » | Correction ciblée de la fiche du café |
+| « Voici la nouvelle présentation de l'entreprise, ajoute-la » | Nouvelle section À propos (3 axes stratégiques) |
+
+#### 6. Domaine, référencement et serveur
+| Prompt | Résultat |
+|---|---|
+| « Donne-moi une idée de nom de domaine pour l'entreprise » | Propositions de noms, choix de fr-the.com |
+| « J'ai mis le site sur Google : il va bien afficher les bonnes infos pour le référencement ? » | Audit SEO, puis ajout de canonical, hreflang, sitemap.xml, données structurées et noindex sur les pages Merci |
+| « Donne-moi seulement les fichiers mis à jour pour les dézipper sur le serveur » | Zip de mise à jour pour le serveur |
+
+#### 7. Communication
+| Prompt | Résultat |
+|---|---|
+| « Prépare une phrase pour envoyer le lien à la prof sur Discord » / « à l'entreprise, avec l'explication pour l'email » | Messages prêts à envoyer, avec la procédure d'activation de FormSubmit |

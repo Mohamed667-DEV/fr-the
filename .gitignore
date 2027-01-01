@@ -1,2 +1,8 @@
 # Archives (copies de sauvegarde du site) : on ne les envoie pas sur GitHub
 *.zip
+
+# Vidéos : trop lourdes pour GitHub, la vidéo de présentation est sur Google Drive
+*.mp4
+*.mov
+*.mkv
+*.webm
