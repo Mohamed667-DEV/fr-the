@@ -304,9 +304,11 @@ Crée une version arabe du site dans un dossier ar/ : ar/index.html, ar/produits
 - Traduis fidèlement les textes français existants, sans rien ajouter.
 - Les chemins vers css/ et image/ doivent marcher depuis le dossier ar/ (../css/style.css, ../image/...).
 - Ajoute dans le header de toutes les pages un sélecteur FR | ع qui mène à la même page dans l'autre langue.
-- Le formulaire arabe envoie aussi à Web3Forms, avec redirect vers https://mohamed667-dev.github.io/fr-the/ar/merci.html.
+- Le formulaire arabe envoie aussi à FormSubmit, avec _next vers https://mohamed667-dev.github.io/fr-the/ar/merci.html.
 À la fin, donne-moi la liste des textes traduits pour que je les fasse vérifier par quelqu'un qui parle arabe.
 ```
+
+FormSubmit a ensuite été remplacé par Web3Forms (service hors ligne depuis fin décembre 2026).
 
 </details>
 
@@ -620,12 +622,14 @@ Explique-moi en 3 lignes comment ça marche, pour que je puisse le présenter.
 Le site a maintenant un nom de domaine : https://fr-the.com
 Remplace partout l'ancienne adresse https://mohamed667-dev.github.io/fr-the par https://fr-the.com, dans toutes les pages françaises et arabes, et dans tous les autres fichiers (sitemap, etc.) :
 - les balises og:url, og:image et twitter:image ;
-- le champ caché redirect du formulaire Web3Forms dans contact.html (https://fr-the.com/merci.html) et ar/contact.html (https://fr-the.com/ar/merci.html) ;
+- le champ caché _next du formulaire FormSubmit dans contact.html (https://fr-the.com/merci.html) et ar/contact.html (https://fr-the.com/ar/merci.html) ;
 - tout autre lien absolu vers l'ancienne adresse.
 Ajoute aussi une balise <link rel="canonical"> avec l'adresse fr-the.com de chaque page.
 Ne supprime surtout pas le fichier CNAME à la racine du projet.
 À la fin, cherche « github.io » dans tout le projet et montre-moi qu'il n'en reste plus.
 ```
+
+FormSubmit a ensuite été remplacé par Web3Forms (service hors ligne depuis fin décembre 2026).
 
 </details>
 
@@ -708,10 +712,12 @@ Améliore les performances et l'écoconception du site (FR et AR) :
 ```text
 Ajoute la partie légale du site :
 1. Une page mentions-legales.html (et ar/mentions-legales.html) avec : éditeur du site (SARL FR Thé Import-Export, Cité Kaouche, lot 17, Chéraga, Alger, Algérie, email [email de l'entreprise]), réalisation du site (Mohamed Ferdjani, étudiant à la CODA, projet scolaire), hébergeur (OVH, avec son adresse officielle), crédits des images. Mets [À COMPLÉTER] pour les informations que tu ne connais pas (registre du commerce, NIF, responsable de publication) : n'invente rien.
-2. Une page confidentialite.html (et AR) qui explique : quelles données le formulaire collecte, pourquoi, qui les reçoit (Web3Forms puis le responsable du site), combien de temps elles sont gardées [À COMPLÉTER], comment demander leur suppression, et que le site n'utilise pas de cookies de suivi (vérifie que c'est vrai). Mentionne aussi Google Maps (chargé seulement au clic) et Cloudflare.
+2. Une page confidentialite.html (et AR) qui explique : quelles données le formulaire collecte, pourquoi, qui les reçoit (FormSubmit puis la boîte mail de l'entreprise), combien de temps elles sont gardées [À COMPLÉTER], comment demander leur suppression, et que le site n'utilise pas de cookies de suivi (vérifie que c'est vrai). Mentionne aussi Google Maps (chargé seulement au clic) et Cloudflare.
 3. Dans le formulaire, fais un lien vers confidentialite.html dans la case d'accord.
 4. Ajoute ces deux liens dans le footer de toutes les pages, et ajoute-les au sitemap.xml.
 ```
+
+FormSubmit a ensuite été remplacé par Web3Forms (service hors ligne depuis fin décembre 2026).
 
 </details>
 
