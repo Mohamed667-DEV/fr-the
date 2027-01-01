@@ -1568,9 +1568,7 @@ fieldset.champ legend {
   color: var(--texte-doux);
 }
 
-/* Le champ anti-spam reste caché aux visiteurs */
-/* « .formulaire input.piege » a le même poids que « .formulaire input[type="text"] »
-   (qui donne width: 100%) et vient plus bas dans le fichier : c'est donc elle qui gagne */
+/* La case anti-spam (botcheck) reste cachée aux visiteurs */
 .formulaire input.piege {
   position: absolute;
   inset-inline-start: 0;

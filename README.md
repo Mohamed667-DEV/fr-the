@@ -53,7 +53,7 @@ Chaque page existe en français et en arabe (dossier `ar/`).
 | JavaScript | 6 petits scripts commentés, sans librairie |
 | SVG | Icônes et carte |
 | WebP et WOFF2 | Images et polices légères |
-| [FormSubmit](https://formsubmit.co) | Transforme le formulaire en email |
+| [Web3Forms](https://web3forms.com) | Transforme le formulaire en email |
 | OVH et Cloudflare | Hébergement et protection du site |
 | Git et GitHub | Historique du projet |
 | Claude (IA) | Aide au développement, voir [Prompts utilisés](#prompts-utilisés) |
@@ -304,7 +304,7 @@ Crée une version arabe du site dans un dossier ar/ : ar/index.html, ar/produits
 - Traduis fidèlement les textes français existants, sans rien ajouter.
 - Les chemins vers css/ et image/ doivent marcher depuis le dossier ar/ (../css/style.css, ../image/...).
 - Ajoute dans le header de toutes les pages un sélecteur FR | ع qui mène à la même page dans l'autre langue.
-- Le formulaire arabe envoie aussi à FormSubmit, avec _next vers https://mohamed667-dev.github.io/fr-the/ar/merci.html.
+- Le formulaire arabe envoie aussi à Web3Forms, avec redirect vers https://mohamed667-dev.github.io/fr-the/ar/merci.html.
 À la fin, donne-moi la liste des textes traduits pour que je les fasse vérifier par quelqu'un qui parle arabe.
 ```
 
@@ -620,7 +620,7 @@ Explique-moi en 3 lignes comment ça marche, pour que je puisse le présenter.
 Le site a maintenant un nom de domaine : https://fr-the.com
 Remplace partout l'ancienne adresse https://mohamed667-dev.github.io/fr-the par https://fr-the.com, dans toutes les pages françaises et arabes, et dans tous les autres fichiers (sitemap, etc.) :
 - les balises og:url, og:image et twitter:image ;
-- le champ caché _next du formulaire FormSubmit dans contact.html (https://fr-the.com/merci.html) et ar/contact.html (https://fr-the.com/ar/merci.html) ;
+- le champ caché redirect du formulaire Web3Forms dans contact.html (https://fr-the.com/merci.html) et ar/contact.html (https://fr-the.com/ar/merci.html) ;
 - tout autre lien absolu vers l'ancienne adresse.
 Ajoute aussi une balise <link rel="canonical"> avec l'adresse fr-the.com de chaque page.
 Ne supprime surtout pas le fichier CNAME à la racine du projet.
@@ -708,7 +708,7 @@ Améliore les performances et l'écoconception du site (FR et AR) :
 ```text
 Ajoute la partie légale du site :
 1. Une page mentions-legales.html (et ar/mentions-legales.html) avec : éditeur du site (SARL FR Thé Import-Export, Cité Kaouche, lot 17, Chéraga, Alger, Algérie, email [email de l'entreprise]), réalisation du site (Mohamed Ferdjani, étudiant à la CODA, projet scolaire), hébergeur (OVH, avec son adresse officielle), crédits des images. Mets [À COMPLÉTER] pour les informations que tu ne connais pas (registre du commerce, NIF, responsable de publication) : n'invente rien.
-2. Une page confidentialite.html (et AR) qui explique : quelles données le formulaire collecte, pourquoi, qui les reçoit (FormSubmit puis la boîte mail de l'entreprise), combien de temps elles sont gardées [À COMPLÉTER], comment demander leur suppression, et que le site n'utilise pas de cookies de suivi (vérifie que c'est vrai). Mentionne aussi Google Maps (chargé seulement au clic) et Cloudflare.
+2. Une page confidentialite.html (et AR) qui explique : quelles données le formulaire collecte, pourquoi, qui les reçoit (Web3Forms puis le responsable du site), combien de temps elles sont gardées [À COMPLÉTER], comment demander leur suppression, et que le site n'utilise pas de cookies de suivi (vérifie que c'est vrai). Mentionne aussi Google Maps (chargé seulement au clic) et Cloudflare.
 3. Dans le formulaire, fais un lien vers confidentialite.html dans la case d'accord.
 4. Ajoute ces deux liens dans le footer de toutes les pages, et ajoute-les au sitemap.xml.
 ```
@@ -780,7 +780,7 @@ Conversation de travail avec Claude sur claude.ai, en parallèle de Claude Code.
 #### 4. Nouvelles pages et fonctionnalités
 | Prompt | Résultat |
 |---|---|
-| « Je veux ajouter une page de formulaire où l'utilisateur peut nous contacter » | Page contact.html avec formulaire (FormSubmit) et page merci.html |
+| « Je veux ajouter une page de formulaire où l'utilisateur peut nous contacter » | Page contact.html avec formulaire (Web3Forms) et page merci.html |
 | « Ajoute le favicon » | Favicon découpé dans le logo (.ico, .png, apple-touch-icon) |
 | « Ajoute une version arabe, un mode sombre et clair, des animations et notre savoir-faire : dis-moi quoi dire à Claude Code » | Prompts pour Claude Code (voir la section Claude Code) |
 | « Carte d'origine (Chine) et Google Maps vers le bureau de Chéraga » | Prompts pour la carte des origines et le plan d'accès |
@@ -802,4 +802,4 @@ Conversation de travail avec Claude sur claude.ai, en parallèle de Claude Code.
 #### 7. Communication
 | Prompt | Résultat |
 |---|---|
-| « Prépare une phrase pour envoyer le lien à la prof sur Discord » / « à l'entreprise, avec l'explication pour l'email » | Messages prêts à envoyer, avec la procédure d'activation de FormSubmit |
+| « Prépare une phrase pour envoyer le lien à la prof sur Discord » / « à l'entreprise, avec l'explication pour l'email » | Messages prêts à envoyer, avec l'explication pour recevoir les emails du formulaire |

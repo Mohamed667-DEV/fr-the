@@ -141,15 +141,15 @@
                     </ul>
                 </div>
 
-                <!-- Le formulaire : même envoi FormSubmit que la version française.
+                <!-- Le formulaire : même envoi Web3Forms que la version française.
                      Les noms des champs (name) restent en français : l'email reçu
-                     par l'entreprise a la même forme, quelle que soit la langue. -->
-                <form class="formulaire" action="https://formsubmit.co/sarlfrthes@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="Nouveau message depuis le site FR Thé (version arabe)">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_next" value="https://fr-the.com/ar/merci.html">
-                    <!-- Piège anti-spam : invisible pour les humains, les robots le remplissent -->
-                    <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+                     par le responsable du site a la même forme, quelle que soit la langue. -->
+                <form class="formulaire" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="fb3d5212-356e-4161-a2d6-6088ea464094">
+                    <input type="hidden" name="subject" value="رسالة جديدة من موقع FR Thé">
+                    <input type="hidden" name="redirect" value="https://fr-the.com/ar/merci.html">
+                    <!-- Piège anti-spam : case invisible pour les humains, les robots la cochent -->
+                    <input type="checkbox" name="botcheck" class="piege" tabindex="-1" aria-hidden="true">
 
                     <!-- Annoncé avant les champs, pour être lu avant de commencer -->
                     <p class="mention champ-large">الحقول التي تحمل علامة (*) إلزامية.</p>

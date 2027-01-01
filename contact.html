@@ -143,14 +143,14 @@
                 </div>
 
                 <!-- Colonne de droite : le formulaire -->
-                <!-- FormSubmit envoie le contenu du formulaire à l'adresse indiquée dans action -->
-                <form class="formulaire" action="https://formsubmit.co/sarlfrthes@gmail.com" method="POST">
-                    <!-- Réglages de FormSubmit (champs cachés) -->
-                    <input type="hidden" name="_subject" value="Nouveau message depuis le site FR Thé">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_next" value="https://fr-the.com/merci.html">
-                    <!-- Piège anti-spam : invisible pour les humains, les robots le remplissent -->
-                    <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <!-- Web3Forms transforme le formulaire en email, envoyé au responsable du site -->
+                <form class="formulaire" action="https://api.web3forms.com/submit" method="POST">
+                    <!-- Réglages de Web3Forms (champs cachés) -->
+                    <input type="hidden" name="access_key" value="fb3d5212-356e-4161-a2d6-6088ea464094">
+                    <input type="hidden" name="subject" value="Nouveau message depuis le site FR Thé">
+                    <input type="hidden" name="redirect" value="https://fr-the.com/merci.html">
+                    <!-- Piège anti-spam : case invisible pour les humains, les robots la cochent -->
+                    <input type="checkbox" name="botcheck" class="piege" tabindex="-1" aria-hidden="true">
 
                     <!-- Annoncé avant les champs, pour être lu avant de commencer -->
                     <p class="mention champ-large">Les champs marqués d'une étoile (*) sont obligatoires.</p>
